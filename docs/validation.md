@@ -1,3 +1,20 @@
+# 0.2.2 验证补充
+
+验证日期：2026-12-08。环境：VMware 虚拟机 Windows 10，200% 界面缩放；Maya 2023 与 2026 自带 `mayapy`（不初始化 Maya，不需要授权）。
+
+| 项目 | 结果 |
+|---|---|
+| Maya 2023 / Python 3.9 / PySide2 | 84 项：83 通过、1 项跳过（match 语法需 Python 3.10+） |
+| Maya 2026 / PySide6 | 84 项通过 |
+| 真实桌面浮窗（mayapy 起的 Qt 窗口，VNC 鼠标键盘） | 悬停 Extrude/Bevel/Move Tool 出说明；Shift+Q 查看未收录控件；菜单项说明框位于菜单右侧，下方菜单项可见；先长后短的说明框无残留空白 |
+| install.ps1 / uninstall.ps1（0.2.2 安装包，Windows PowerShell 5.1，`-MayaAppDir` 隔离目录） | 安装、更新（备份并保留个人知识库）、卸载正常 |
+
+新增回归：浮窗高度不沿用上一次、菜单避让、工具架按钮只添加一次（Maya 命令为模拟）。
+
+未覆盖：本版未在真实 Maya 图形界面运行，“添加到工具架”的实际按钮未在 Maya 中确认；Maya 2025 本版未复测。
+
+---
+
 # 验证记录
 
 验证对象：Maya Learning Guide **0.2.1**，Windows，2026-12-08。内置知识库含 **122 条中文说明、8 类**。

@@ -42,5 +42,5 @@ def build(destination):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("destination", nargs="?", default=str(pathlib.Path(__file__).resolve().parents[2] / "MayaLearningGuide-0.2.1.zip"))
+    parser.add_argument("destination", nargs="?", default=str(pathlib.Path(__file__).resolve().parents[2] / "MayaLearningGuide-0.2.2.zip"))
     build(parser.parse_args().destination)

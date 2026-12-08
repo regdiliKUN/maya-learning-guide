@@ -5,7 +5,7 @@ from .capture import capture_at, _action_at, _control_ancestor
 from .knowledge import KnowledgeBase, render_entry, render_fallback
 from .ui import GuidePanel, GuidePopup
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 _controller = None
 
 
@@ -256,13 +256,24 @@ class GuideController(QtCore.QObject):
             return False
         content = render_entry(entry, compact=True) if entry else render_fallback(target)
         QtWidgets.QToolTip.hideText()
-        self.popup.present(content, point)
+        self.popup.present(content, point, self._menu_rect(widget))
         self._point = QtCore.QPoint(point)
         self._hover_token = self._target_token(widget, point)
         self._popup_token = self._hover_token
         self._shown = True
         self._update_timer()
         return True
+
+    @staticmethod
+    def _menu_rect(widget):
+        """Global frame of the open menu under the pointer, if any."""
+        for _ in range(4):
+            if not valid(widget):
+                return None
+            if isinstance(widget, QtWidgets.QMenu):
+                return widget.frameGeometry()
+            widget = widget.parentWidget()
+        return None
 
     def eventFilter(self, obj, event):
         if not self._running:
@@ -338,6 +349,36 @@ def stop():
     if _controller is not None and valid(_controller):
         _controller.stop()
     _controller = None
+
+
+SHELF_TAG = "MayaLearningGuide"
+SHELF_COMMAND = "import maya_guide\nmaya_guide.start()"
+
+
+def add_shelf_button():
+    """Put a 学习指南 button on the current shelf (once) and save shelves.
+
+    Returns (button, created). Nothing else in Maya's settings is changed,
+    and userSetup.py stays untouched.
+    """
+    from maya import cmds, mel
+    top = mel.eval("$mayaGuideShelfTop = $gShelfTopLevel")
+    shelf = cmds.tabLayout(top, query=True, selectTab=True)
+    if not shelf:
+        raise RuntimeError("没有找到当前工具架，请先显示工具架。")
+    for child in cmds.shelfLayout(shelf, query=True, childArray=True) or []:
+        if (cmds.objectTypeUI(child) == "shelfButton"
+                and cmds.shelfButton(child, query=True, docTag=True) == SHELF_TAG):
+            return child, False
+    button = cmds.shelfButton(
+        parent=shelf, label="学习指南", imageOverlayLabel="学习", image1="pythonFamily.png",
+        annotation="打开 Maya 学习指南：悬停按钮看中文说明", sourceType="python",
+        command=SHELF_COMMAND, docTag=SHELF_TAG)
+    try:
+        mel.eval("saveAllShelves $gShelfTopLevel")
+    except RuntimeError:
+        pass  # Maya still saves shelves on exit
+    return button, True
 
 
 def set_manual_shortcut(sequence):

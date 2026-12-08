@@ -43,7 +43,9 @@ class GuidePopup(QtWidgets.QFrame):
         height = self.label.heightForWidth(width)
         return max(1, height if height >= 0 else self.label.sizeHint().height())
 
-    def present(self, content, point):
+    def present(self, content, point, avoid=None):
+        """Show near ``point``; ``avoid`` is a global rect (an open menu) the
+        popup must not cover, so the next menu items stay readable."""
         # Qt screen geometry and widget sizes are both in logical pixels. Do
         # not multiply by devicePixelRatio on high-DPI or mixed-DPI monitors.
         area = self._screen_area(point)
@@ -56,6 +58,11 @@ class GuidePopup(QtWidgets.QFrame):
                                         horizontal_padding, vertical_padding)
         width = max(1, min(420, available_width - horizontal_padding * 2))
         max_height = max(1, min(640, available_height) - vertical_padding * 2)
+        # Release the previous popup's fixed height first: QLabel never
+        # reports a height below its minimum, so a short note shown after a
+        # long one would keep the old height as blank space.
+        self.label.setMinimumHeight(0)
+        self.label.setMaximumHeight(16777215)
         self.label.setFixedWidth(width)
         self.label.setText(content)
         hint = "详细步骤请在学习面板中搜索阅读。"
@@ -84,6 +91,18 @@ class GuidePopup(QtWidgets.QFrame):
                           min(available_height, height + vertical_padding * 2))
         size = self.size()
         x, y = point.x() + 24, point.y() + 24
+        if avoid is not None and avoid.isValid():
+            gap, side_x = 6, None
+            if avoid.right() + 1 + gap + size.width() <= area.right() + 1 - margin:
+                side_x = avoid.right() + 1 + gap
+            elif avoid.left() - gap - size.width() >= area.left() + margin:
+                side_x = avoid.left() - gap - size.width()
+            if side_x is not None:
+                # Beside the menu, level with the hovered item; clamp only vertically.
+                y = max(area.top() + margin, min(point.y() - 12, area.bottom() + 1 - size.height() - margin))
+                self.move(side_x, y)
+                self.show()
+                return
         if x + size.width() > area.right() + 1 - margin:
             x = point.x() - size.width() - 18
         if y + size.height() > area.bottom() + 1 - margin:
@@ -166,11 +185,23 @@ class GuidePanel(QtWidgets.QDialog):
         hint.setWordWrap(True)
         hint.setStyleSheet("color:#b4bfce;")
         footer.addWidget(hint, 1)
+        shelf = QtWidgets.QPushButton("添加到工具架")
+        shelf.setToolTip("在当前工具架放一个「学习」按钮，重启 Maya 后点它即可打开指南")
+        shelf.clicked.connect(self._add_shelf_button)
+        footer.addWidget(shelf)
         stop = QtWidgets.QPushButton("停止插件")
         stop.clicked.connect(controller.stop)
         footer.addWidget(stop)
         root.addLayout(footer)
         self.reload(False)
+
+    def _add_shelf_button(self):
+        try:
+            from . import add_shelf_button
+            _, created = add_shelf_button()
+            self.status.setText("已在当前工具架添加「学习」按钮。" if created else "当前工具架上已经有「学习」按钮。")
+        except Exception as error:  # outside Maya, or no shelf visible
+            self.status.setText("添加工具架按钮失败：" + str(error))
 
     def _apply_shortcut(self):
         try:

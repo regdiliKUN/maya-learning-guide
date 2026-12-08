@@ -72,10 +72,10 @@ try {
         try { Get-Content -LiteralPath $PersonalEntries -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null }
         catch { Write-Warning '个人知识库已原样保留，但 JSON 需要修复。' }
     }
-    $InstallRecord = @{ project = $ProjectId; version = '0.2.1'; installedAt = [DateTime]::UtcNow.ToString('o'); source = $SourceRoot } | ConvertTo-Json
+    $InstallRecord = @{ project = $ProjectId; version = '0.2.2'; installedAt = [DateTime]::UtcNow.ToString('o'); source = $SourceRoot } | ConvertTo-Json
     [IO.File]::WriteAllText((Join-Path $StageRoot $MarkerName), $InstallRecord, [Text.UTF8Encoding]::new($false))
     $PortablePath = $InstallRoot.Replace('\', '/')
-    $ModuleText = "$ManagedHeader`n+ MayaLearningGuide 0.2.1 $PortablePath`nscripts: scripts`n"
+    $ModuleText = "$ManagedHeader`n+ MayaLearningGuide 0.2.2 $PortablePath`nscripts: scripts`n"
     [IO.File]::WriteAllText($TemporaryModule, $ModuleText, [Text.UTF8Encoding]::new($false))
     if ((Test-Path -LiteralPath $InstallRoot) -or (Test-Path -LiteralPath $ModuleFile)) {
         $BackupBase = Join-Path $MayaAppDir 'MayaLearningGuide-backups'

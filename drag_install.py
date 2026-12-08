@@ -16,7 +16,7 @@ import warnings
 PROJECT_ID = "regdilikun.maya-learning-guide"
 MARKER = ".maya-learning-guide-install.json"
 HEADER = "# Managed by regdilikun.maya-learning-guide"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 PACKAGE_ITEMS = (
     "scripts", "docs", "README.md", "LICENSE", "install.ps1", "install.bat",
     "uninstall.ps1", "uninstall.bat", "drag_install.py",
@@ -175,7 +175,12 @@ def onMayaDroppedPythonFile(*args):
         importlib.invalidate_caches()
         guide = importlib.import_module("maya_guide")
         guide.start()
-        cmds.inViewMessage(amg="Maya 学习指南已安装并启动", pos="topCenter", fade=True)
+        try:
+            guide.add_shelf_button()
+            message = "Maya 学习指南已安装并启动；工具架上已添加「学习」按钮，重启 Maya 后点它即可"
+        except Exception as exc:  # the guide itself is running; a shelf problem is not fatal
+            message = "Maya 学习指南已安装并启动（工具架按钮未添加：{}）".format(exc)
+        cmds.inViewMessage(amg=message, pos="topCenter", fade=True)
         print("Maya 学习指南安装位置：" + target)
     except Exception as exc:
         cmds.warning("文件已安装到 " + target + "，但启动失败。修复后可重新启动：" + str(exc))

@@ -1,4 +1,4 @@
-# Maya 学习指南 · Maya Learning Guide 0.2.1
+# Maya 学习指南 · Maya Learning Guide 0.2.2
 
 鼠标停在 Maya 的按钮或菜单项上，查看看得懂的中文功能说明：它做什么、怎么用、要注意什么。延续 [ZBrush 学习指南](https://github.com/regdiliKUN/zbrush-learning-guide) 的使用思路，使用 Maya 自带的 Python 和 Qt，不需要额外安装 Python、AI 模型或联网服务。
 
@@ -10,7 +10,7 @@
 - **中英文识别**：结合按钮标签、提示和内部标识匹配知识库。无法匹配的控件不会被编造为已收录功能。
 - **可扩展知识库**：UTF-8 JSON；个人条目可单独保存，更新时保留。
 
-目标环境为 **Windows 的 Maya 2023 / 2025（Python 3）**，分别适配 PySide2 / PySide6。最终验证记录见 [验证说明](docs/validation.md)。Maya 2018 的 Python 2 环境不在本版支持范围内。
+目标环境为 **Windows 的 Maya 2023 / 2025 / 2026（Python 3）**，分别适配 PySide2 / PySide6。最终验证记录见 [验证说明](docs/validation.md)。Maya 2018 的 Python 2 环境不在本版支持范围内。
 
 ## 安装并启动
 
@@ -30,7 +30,7 @@ import maya_guide
 maya_guide.start()
 ```
 
-也可以把这两行代码保存为 Maya 的 Python 工具架按钮，以后点击启动。
+启动后点学习面板右下角的 **添加到工具架**，当前工具架会多一个「学习」按钮，以后点它启动。拖放安装会自动添加这个按钮。
 
 安装器优先使用显式的 `-MayaAppDir`，其次使用环境变量 `MAYA_APP_DIR`，均未设置时使用 Windows“文档”中的 `maya/modules`。拖放安装直接读取当前 Maya 的实际用户目录。也可在 PowerShell 指定：
 
@@ -38,7 +38,7 @@ maya_guide.start()
 & .\install.ps1 -MayaAppDir 'D:\My Maya Settings'
 ```
 
-安装不会修改 `userSetup.py`，也不会设置开机运行。重启 Maya 后需再次点击自己的工具架按钮或执行启动代码。
+安装不会修改 `userSetup.py`，也不会设置开机运行。重启 Maya 后点工具架上的「学习」按钮，或执行启动代码。
 
 ## 使用
 

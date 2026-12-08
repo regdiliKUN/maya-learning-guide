@@ -92,6 +92,33 @@ class PopupLayoutTests(unittest.TestCase):
             self.assertEqual(self.popup.label.text(), content)
 
 
+    def test_short_note_after_long_note_has_no_leftover_height(self):
+        # 0.2.1 kept the previous fixed label height, leaving blank space.
+        from maya_guide.knowledge import render_fallback
+        short = render_fallback({"labels": ["NoSuchThing"], "annotations": ["Unknown widget"]})
+        with patch.object(self.popup, "_screen_area", return_value=QtCore.QRect(0, 0, 1920, 1080)):
+            self.popup.present(short, QtCore.QPoint(100, 80))
+            alone = self.popup.height()
+            self.popup.present(render_entry(self.entry, compact=True), QtCore.QPoint(100, 80))
+            self.assertGreater(self.popup.height(), alone)
+            self.popup.present(short, QtCore.QPoint(100, 80))
+            self.assertEqual(self.popup.height(), alone)
+
+    def test_menu_popup_sits_beside_the_open_menu(self):
+        area = QtCore.QRect(0, 0, 1920, 1080)
+        content = render_entry(self.entry, compact=True)
+        with patch.object(self.popup, "_screen_area", return_value=area):
+            menu = QtCore.QRect(100, 50, 160, 300)
+            self.popup.present(content, QtCore.QPoint(150, 80), menu)
+            self.assertFalse(self.popup.geometry().intersects(menu))
+            self.assertGreater(self.popup.x(), menu.right())
+            # No room on the right: go to the left of the menu instead.
+            menu = QtCore.QRect(1700, 50, 200, 300)
+            self.popup.present(content, QtCore.QPoint(1750, 80), menu)
+            self.assertFalse(self.popup.geometry().intersects(menu))
+            self.assert_inside(area)
+
+
 class PanelBehaviorTests(unittest.TestCase):
     def setUp(self):
         self.controller = ControllerFixture()

@@ -1,0 +1,268 @@
+import html
+from .qt import QtCore, QtGui, QtWidgets
+from .knowledge import render_entry
+
+
+STYLE = """
+QDialog, QFrame#MayaGuidePopup { background:#222831; color:#e7eaf0; }
+QLabel, QCheckBox { color:#e7eaf0; }
+QLineEdit, QComboBox, QListWidget, QTextBrowser, QKeySequenceEdit {
+  background:#181e26; color:#e7eaf0; border:1px solid #414b5c; border-radius:4px; padding:5px;
+}
+QListWidget::item { padding:7px; }
+QListWidget::item:selected { background:#285c68; }
+QPushButton { background:#324453; color:#eef3f8; border:1px solid #536576; border-radius:4px; padding:6px 10px; }
+QPushButton:hover { background:#3e6573; }
+QTextBrowser { font-size:14px; }
+"""
+
+
+class GuidePopup(QtWidgets.QFrame):
+    def __init__(self, parent=None):
+        super().__init__(parent, QtCore.Qt.ToolTip | QtCore.Qt.FramelessWindowHint)
+        self.setObjectName("MayaGuidePopup")
+        self.setProperty("mayaGuideOwned", True)
+        self.setAttribute(QtCore.Qt.WA_ShowWithoutActivating)
+        self.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)
+        self.setFocusPolicy(QtCore.Qt.NoFocus)
+        self.setStyleSheet(STYLE + "QFrame#MayaGuidePopup { border:1px solid #6cbfc9; border-radius:7px; }")
+        layout = QtWidgets.QVBoxLayout(self)
+        layout.setContentsMargins(18, 12, 18, 12)
+        self.label = QtWidgets.QLabel()
+        self.label.setWordWrap(True)
+        self.label.setTextFormat(QtCore.Qt.RichText)
+        self.label.setStyleSheet("QLabel { border:0; font-size:13px; }")
+        layout.addWidget(self.label)
+
+    @staticmethod
+    def _screen_area(point):
+        screen = QtGui.QGuiApplication.screenAt(point) or QtGui.QGuiApplication.primaryScreen()
+        return screen.availableGeometry() if screen else QtCore.QRect(point, QtCore.QSize(640, 480))
+
+    def _text_height(self, width):
+        height = self.label.heightForWidth(width)
+        return max(1, height if height >= 0 else self.label.sizeHint().height())
+
+    def present(self, content, point):
+        # Qt screen geometry and widget sizes are both in logical pixels. Do
+        # not multiply by devicePixelRatio on high-DPI or mixed-DPI monitors.
+        area = self._screen_area(point)
+        margin = min(8, max(0, min(area.width(), area.height()) // 8))
+        available_width = max(1, area.width() - margin * 2)
+        available_height = max(1, area.height() - margin * 2)
+        horizontal_padding = min(18, max(0, (available_width - 1) // 4))
+        vertical_padding = min(12, max(0, (available_height - 1) // 4))
+        self.layout().setContentsMargins(horizontal_padding, vertical_padding,
+                                        horizontal_padding, vertical_padding)
+        width = max(1, min(420, available_width - horizontal_padding * 2))
+        max_height = max(1, min(640, available_height) - vertical_padding * 2)
+        self.label.setFixedWidth(width)
+        self.label.setText(content)
+        hint = "详细步骤请在学习面板中搜索阅读。"
+        if self._text_height(width) > max_height:
+            self.label.setText(content.split("<b>怎么用</b>", 1)[0] + "<p>" + hint + "</p>")
+        if self._text_height(width) > max_height:
+            # Custom knowledge can contain arbitrarily long titles/summaries.
+            # Fit a plain excerpt by measurement rather than clipping the hint.
+            document = QtGui.QTextDocument()
+            document.setHtml(content)
+            plain = document.toPlainText()
+            low, high, fitted = 0, len(plain), ""
+            while low <= high:
+                length = (low + high) // 2
+                text = html.escape(plain[:length]) + ("…" if length < len(plain) else "")
+                candidate = "<p>" + text + "</p><p>" + hint + "</p>"
+                self.label.setText(candidate)
+                if self._text_height(width) <= max_height:
+                    fitted, low = candidate, length + 1
+                else:
+                    high = length - 1
+            self.label.setText(fitted or html.escape(hint))
+        height = min(max_height, self._text_height(width))
+        self.label.setFixedHeight(height)
+        self.setFixedSize(min(available_width, width + horizontal_padding * 2),
+                          min(available_height, height + vertical_padding * 2))
+        size = self.size()
+        x, y = point.x() + 24, point.y() + 24
+        if x + size.width() > area.right() + 1 - margin:
+            x = point.x() - size.width() - 18
+        if y + size.height() > area.bottom() + 1 - margin:
+            y = area.bottom() + 1 - size.height() - margin
+        x = max(area.left() + margin, min(x, area.right() + 1 - size.width() - margin))
+        y = max(area.top() + margin, min(y, area.bottom() + 1 - size.height() - margin))
+        self.move(x, y)
+        self.show()
+
+
+class GuidePanel(QtWidgets.QDialog):
+    def __init__(self, controller, parent=None):
+        super().__init__(parent, QtCore.Qt.Tool)
+        self.controller = controller
+        self.setObjectName("MayaLearningGuidePanel")
+        self.setProperty("mayaGuideOwned", True)
+        self.setAttribute(QtCore.Qt.WA_DeleteOnClose, False)
+        self.setWindowTitle("Maya 学习指南")
+        self.resize(890, 620)
+        self.setStyleSheet(STYLE)
+        root = QtWidgets.QVBoxLayout(self)
+        title = QtWidgets.QLabel("Maya 学习指南  ·  鼠标停一下，看看这个功能怎么用")
+        title.setWordWrap(True)
+        title.setStyleSheet("font-size:17px; font-weight:600; padding:7px 0;")
+        root.addWidget(title)
+        row = QtWidgets.QGridLayout()
+        self.auto = QtWidgets.QCheckBox("自动悬浮说明")
+        self.auto.setChecked(controller.automatic)
+        self.auto.toggled.connect(controller.set_automatic)
+        row.addWidget(self.auto, 0, 0)
+        row.addWidget(QtWidgets.QLabel("停留"), 0, 1)
+        self.delay = QtWidgets.QSpinBox()
+        self.delay.setRange(300, 3000)
+        self.delay.setSingleStep(100)
+        self.delay.setSuffix(" ms")
+        self.delay.setValue(controller.delay_ms)
+        self.delay.valueChanged.connect(controller.set_delay)
+        row.addWidget(self.delay, 0, 2)
+        row.setColumnStretch(3, 1)
+        row.addWidget(QtWidgets.QLabel("手动查看键"), 1, 0)
+        self.shortcut_edit = QtWidgets.QKeySequenceEdit(QtGui.QKeySequence(controller.manual_shortcut))
+        self.shortcut_edit.setMaximumWidth(130)
+        row.addWidget(self.shortcut_edit, 1, 1, 1, 2)
+        apply_key = QtWidgets.QPushButton("设置查看键")
+        apply_key.clicked.connect(self._apply_shortcut)
+        row.addWidget(apply_key, 1, 3)
+        root.addLayout(row)
+        row = QtWidgets.QGridLayout()
+        self.search = QtWidgets.QLineEdit()
+        self.search.setPlaceholderText("搜索中文、英文或 Maya 命令，例如：挤出 / Extrude / polyExtrudeFacet")
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(self.refresh)
+        row.addWidget(self.search, 0, 0, 1, 2)
+        self.category = QtWidgets.QComboBox()
+        self.category.currentTextChanged.connect(self.refresh)
+        row.addWidget(self.category, 1, 0)
+        reload_button = QtWidgets.QPushButton("重载说明")
+        reload_button.clicked.connect(self.reload)
+        row.addWidget(reload_button, 1, 1)
+        row.setColumnStretch(0, 1)
+        root.addLayout(row)
+        self.splitter = splitter = QtWidgets.QSplitter()
+        self.list = QtWidgets.QListWidget()
+        self.list.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Ignored)
+        self.list.currentItemChanged.connect(self._selected)
+        splitter.addWidget(self.list)
+        self.detail = QtWidgets.QTextBrowser()
+        self.detail.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Ignored)
+        self.detail.setOpenExternalLinks(True)
+        self.detail.setLineWrapMode(QtWidgets.QTextEdit.WidgetWidth)
+        splitter.addWidget(self.detail)
+        splitter.setSizes([255, 600])
+        root.addWidget(splitter, 1)
+        self.status = QtWidgets.QLabel()
+        self.status.setWordWrap(True)
+        self.status.setStyleSheet("color:#b4bfce; padding:3px;")
+        root.addWidget(self.status)
+        footer = QtWidgets.QHBoxLayout()
+        hint = QtWidgets.QLabel("窗口可关闭，悬浮提示继续工作；停止插件可完整退出。")
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color:#b4bfce;")
+        footer.addWidget(hint, 1)
+        stop = QtWidgets.QPushButton("停止插件")
+        stop.clicked.connect(controller.stop)
+        footer.addWidget(stop)
+        root.addLayout(footer)
+        self.reload(False)
+
+    def _apply_shortcut(self):
+        try:
+            sequence = self.shortcut_edit.keySequence().toString(QtGui.QKeySequence.PortableText)
+            self.controller.set_manual_shortcut(sequence)
+            self.sync_settings()
+            self.status.setText("手动查看键：" + self.controller.manual_shortcut + "；输入文字时不拦截。")
+        except ValueError as error:
+            self.sync_settings()
+            self.status.setText(str(error))
+
+    def sync_settings(self):
+        """Reflect settings changed through either the panel or Python API."""
+        for widget, value, setter in (
+                (self.auto, self.controller.automatic, self.auto.setChecked),
+                (self.delay, self.controller.delay_ms, self.delay.setValue),
+                (self.shortcut_edit, QtGui.QKeySequence(self.controller.manual_shortcut),
+                 self.shortcut_edit.setKeySequence)):
+            blocked = widget.blockSignals(True)
+            try:
+                setter(value)
+            finally:
+                widget.blockSignals(blocked)
+        if hasattr(self, "status"):
+            self._update_status()
+
+    def _update_status(self):
+        self.status.setText("显示 {} / {} 条说明 · {} · 输入框内不触发查看键".format(
+            self.list.count(), len(self.controller.kb.entries), self.controller.manual_shortcut))
+        if self.controller.kb.warnings:
+            self.status.setText(self.status.text() + "；" + "；".join(self.controller.kb.warnings))
+
+    def showEvent(self, event):
+        self.sync_settings()
+        super().showEvent(event)
+        screen = self.screen() if hasattr(self, "screen") else QtGui.QGuiApplication.primaryScreen()
+        if screen:
+            area = screen.availableGeometry().adjusted(8, 8, -8, -8)
+            self.resize(min(self.width(), area.width()), min(self.height(), area.height()))
+            self.move(max(area.left(), min(self.x(), area.right() + 1 - self.width())),
+                      max(area.top(), min(self.y(), area.bottom() + 1 - self.height())))
+
+    def resizeEvent(self, event):
+        if hasattr(self, "splitter"):
+            orientation = QtCore.Qt.Vertical if self.width() < 650 else QtCore.Qt.Horizontal
+            if self.splitter.orientation() != orientation:
+                self.splitter.setOrientation(orientation)
+                self.splitter.setSizes([180, 420] if orientation == QtCore.Qt.Vertical else [255, 600])
+        super().resizeEvent(event)
+
+    def reload(self, read=True):
+        if read:
+            try:
+                self.controller.kb.reload()
+            except (OSError, ValueError, TypeError) as error:
+                self.status.setText("重载失败：" + str(error))
+                return
+        previous = self.category.currentText()
+        self.category.blockSignals(True)
+        self.category.clear()
+        self.category.addItems(["全部"] + sorted({e["category"] for e in self.controller.kb.entries}))
+        index = self.category.findText(previous)
+        self.category.setCurrentIndex(max(index, 0))
+        self.category.blockSignals(False)
+        self.refresh()
+
+    def refresh(self, *_):
+        selected = self.list.currentItem()
+        selected_id = selected.data(QtCore.Qt.UserRole) if selected else None
+        scroll = self.detail.verticalScrollBar().value()
+        entries = self.controller.kb.search(self.search.text(), self.category.currentText())
+        blocked = self.list.blockSignals(True)
+        self.list.clear()
+        selected_row = 0
+        for entry in entries:
+            item = QtWidgets.QListWidgetItem(entry["title"])
+            item.setData(QtCore.Qt.UserRole, entry["id"])
+            item.setToolTip(entry["category"])
+            self.list.addItem(item)
+            if entry["id"] == selected_id:
+                selected_row = self.list.count() - 1
+        self.list.blockSignals(blocked)
+        self._update_status()
+        if entries:
+            self.list.setCurrentRow(selected_row)
+            if entries[selected_row]["id"] == selected_id:
+                self.detail.verticalScrollBar().setValue(scroll)
+        else:
+            self.detail.setPlainText("没有找到匹配说明。试试更短的中文、英文名称或 Maya 命令。")
+
+    def _selected(self, current, previous):
+        if current:
+            entry = self.controller.kb.by_id.get(current.data(QtCore.Qt.UserRole))
+            if entry:
+                self.detail.setHtml(render_entry(entry))

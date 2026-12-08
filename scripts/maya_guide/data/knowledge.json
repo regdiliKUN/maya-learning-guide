@@ -1,0 +1,2605 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "select_tool",
+      "title": "选择工具",
+      "category": "基础与选择",
+      "aliases": [
+        "Select Tool",
+        "选择工具",
+        "selectSuperContext"
+      ],
+      "summary": "选择对象或顶点、边、面，是后续编辑的起点。单击选择，拖动框选。",
+      "steps": [
+        "先确认当前是对象模式还是组件模式。",
+        "按 Q 回到选择工具，再单击或框选目标。"
+      ],
+      "tips": [
+        "Shift 可增减选择；Ctrl 通常用于从选择中移除。",
+        "框选选不到背面组件时，检查选择工具的 Camera Based Selection 设置。"
+      ],
+      "shortcut": "Q",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/select.html"
+    },
+    {
+      "id": "lasso_select",
+      "title": "套索选择",
+      "category": "基础与选择",
+      "aliases": [
+        "Lasso Tool",
+        "Lasso Select Tool",
+        "套索工具"
+      ],
+      "summary": "沿不规则轮廓圈选组件，适合框选容易误选周围区域的情况。",
+      "steps": [
+        "切换到需要的组件类型。",
+        "启用套索工具，在视图中拖动封闭区域。"
+      ],
+      "tips": [
+        "先旋转视角确认背面是否也需要被选中。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/lassoContext.html"
+    },
+    {
+      "id": "paint_select",
+      "title": "绘制选择",
+      "category": "基础与选择",
+      "aliases": [
+        "Paint Selection Tool",
+        "PaintSelectTool",
+        "绘制选择工具"
+      ],
+      "summary": "像用画笔涂抹一样选择组件，适合局部密集网格。",
+      "steps": [
+        "先切换到顶点、边或面模式。",
+        "拖动笔刷添加选择，按工具设置调整笔刷大小。"
+      ],
+      "tips": [
+        "这是选择操作；不会给模型上色，也不会改变权重。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/artSelectCtx.html"
+    },
+    {
+      "id": "object_mode",
+      "title": "对象选择模式",
+      "category": "基础与选择",
+      "aliases": [
+        "Object Mode",
+        "Select by object type",
+        "SelectObjectMode",
+        "对象模式"
+      ],
+      "summary": "把整个模型、曲线或关节作为选择单位，而不是编辑单个顶点和面。",
+      "steps": [
+        "在模型上按住鼠标右键，选择 Object Mode。",
+        "也可用 F8 在对象与组件模式之间切换。"
+      ],
+      "tips": [
+        "无法选中物体时，还需检查显示层是否设为 Reference 或 Template。"
+      ],
+      "shortcut": "F8（切换对象/组件）",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/selectMode.html"
+    },
+    {
+      "id": "vertex_mode",
+      "title": "顶点选择",
+      "category": "基础与选择",
+      "aliases": [
+        "Vertex",
+        "Vertices",
+        "SelectVertexMask",
+        "顶点"
+      ],
+      "summary": "编辑网格上的点，适合调整轮廓、焊接接缝和控制局部形状。",
+      "steps": [
+        "在网格上按住鼠标右键，选择 Vertex。",
+        "选择顶点后使用移动、旋转或缩放工具。"
+      ],
+      "tips": [
+        "移动顶点会改变形状；只想改变轴心时应进入轴心编辑。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/selectType.html"
+    },
+    {
+      "id": "edge_mode",
+      "title": "边选择",
+      "category": "基础与选择",
+      "aliases": [
+        "Edge",
+        "Edges",
+        "SelectEdgeMask",
+        "边"
+      ],
+      "summary": "选择连接顶点的边，用于倒角、桥接、添加环线或调整布线。",
+      "steps": [
+        "在网格上按住鼠标右键，选择 Edge。",
+        "双击一条边可沿符合条件的边循环扩展选择。"
+      ],
+      "tips": [
+        "删除边时注意是否还留下孤立顶点；需要时使用 Delete Edge/Vertex。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/selectType.html"
+    },
+    {
+      "id": "face_mode",
+      "title": "面选择",
+      "category": "基础与选择",
+      "aliases": [
+        "Face",
+        "Faces",
+        "SelectFacetMask",
+        "面"
+      ],
+      "summary": "选择多边形表面，用于挤出、提取、指定材质和删除局部区域。",
+      "steps": [
+        "在网格上按住鼠标右键，选择 Face。",
+        "选好面后再调用建模操作。"
+      ],
+      "tips": [
+        "删除面会产生开放边界；需要封闭模型时应继续补洞并检查网格。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/selectType.html"
+    },
+    {
+      "id": "soft_selection",
+      "title": "软选择",
+      "category": "基础与选择",
+      "aliases": [
+        "Soft Selection",
+        "ToggleSoftSelect",
+        "软选择"
+      ],
+      "summary": "让选择周围的组件按距离渐变跟随变换，方便做平滑的大范围形状调整。",
+      "steps": [
+        "选择组件后按 B 开关软选择。",
+        "按住 B 并拖动鼠标调整影响半径。"
+      ],
+      "tips": [
+        "看似没有选中的点也可能被影响；精确对齐前先关闭软选择。",
+        "影响模式和衰减曲线可以在工具设置中调整。"
+      ],
+      "shortcut": "B",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/softSelect.html"
+    },
+    {
+      "id": "select_hierarchy",
+      "title": "选择层级",
+      "category": "基础与选择",
+      "aliases": [
+        "Select Hierarchy",
+        "选择层级"
+      ],
+      "summary": "选择当前节点及其子层级，适合整组处理或检查父子关系。",
+      "steps": [
+        "先选择层级的父节点。",
+        "执行 Select Hierarchy，并在 Outliner 中检查选择范围。"
+      ],
+      "tips": [
+        "子层级可能包含隐藏节点、灯光或约束；批量删除前先确认对象。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/select.html"
+    },
+    {
+      "id": "select_all",
+      "title": "全选",
+      "category": "基础与选择",
+      "aliases": [
+        "Select All",
+        "全选"
+      ],
+      "summary": "按当前选择模式和过滤条件选择场景对象或组件。",
+      "steps": [
+        "先确认处于对象模式还是组件模式。",
+        "执行全选，并检查选择计数和视图高亮。"
+      ],
+      "tips": [
+        "对象模式下全选可能包含摄像机、灯光等；批处理前可用选择过滤器。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/select.html"
+    },
+    {
+      "id": "move_tool",
+      "title": "移动工具",
+      "category": "变换与组织",
+      "aliases": [
+        "Move Tool",
+        "Move Tool Options",
+        "移动工具",
+        "moveSuperContext"
+      ],
+      "summary": "沿坐标轴或平面移动对象、组件，用于摆放模型与调整形状。",
+      "steps": [
+        "选择目标后按 W。",
+        "拖动单轴箭头限制方向，拖动平面手柄在平面内移动。"
+      ],
+      "tips": [
+        "方向不对时检查工具设置中的 World、Object 或 Component 坐标系。",
+        "按住 X 可临时吸附网格，按住 V 可临时吸附顶点。"
+      ],
+      "shortcut": "W",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/move.html"
+    },
+    {
+      "id": "rotate_tool",
+      "title": "旋转工具",
+      "category": "变换与组织",
+      "aliases": [
+        "Rotate Tool",
+        "Rotate Tool Options",
+        "旋转工具",
+        "rotateSuperContext"
+      ],
+      "summary": "围绕轴心旋转对象或组件。旋转的中心由当前轴心决定。",
+      "steps": [
+        "选择目标后按 E。",
+        "拖动彩色旋转圆环；需要数值时使用通道栏。"
+      ],
+      "tips": [
+        "旋转姿态异常时检查坐标模式、轴心和父层级。",
+        "动画对象的旋转顺序会影响插值，不要在已有动画上随意更换。"
+      ],
+      "shortcut": "E",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/rotate.html"
+    },
+    {
+      "id": "scale_tool",
+      "title": "缩放工具",
+      "category": "变换与组织",
+      "aliases": [
+        "Scale Tool",
+        "Scale Tool Options",
+        "缩放工具",
+        "scaleSuperContext"
+      ],
+      "summary": "相对轴心调整大小，可以均匀缩放，也可以沿单个轴拉伸。",
+      "steps": [
+        "选择目标后按 R。",
+        "拖动中心方块均匀缩放，拖动轴端方块只缩放一个方向。"
+      ],
+      "tips": [
+        "非均匀或负缩放可能影响后续绑定、法线和导出；完成后按工作流处理变换。"
+      ],
+      "shortcut": "R",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/scale.html"
+    },
+    {
+      "id": "freeze_transforms",
+      "title": "冻结变换",
+      "category": "变换与组织",
+      "aliases": [
+        "Freeze Transformations",
+        "performFreezeTransformations",
+        "冻结变换"
+      ],
+      "summary": "把当前变换作为新的基准，通常让位移和旋转归零、缩放归一，同时保留模型当前世界位置。",
+      "steps": [
+        "在对象模式选择需要处理的模型。",
+        "打开 Freeze Transformations 选项，只勾选需要冻结的变换。"
+      ],
+      "tips": [
+        "关节、绑定对象、约束对象和已有动画应按绑定流程处理，避免随意冻结。",
+        "冻结与 Reset Transformations 不同；后者会把物体移回已有基准。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/makeIdentity.html"
+    },
+    {
+      "id": "reset_transforms",
+      "title": "重置变换",
+      "category": "变换与组织",
+      "aliases": [
+        "Reset Transformations",
+        "重置变换"
+      ],
+      "summary": "将对象的变换恢复到其基准值，物体可能移动、旋转或改变大小。",
+      "steps": [
+        "选择对象并检查其通道数值。",
+        "执行 Reset Transformations 后检查位置；不符合预期可立即撤销。"
+      ],
+      "tips": [
+        "它不会保留当前摆放；想保留外观并设为新基准，应了解冻结变换。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/makeIdentity.html"
+    },
+    {
+      "id": "center_pivot",
+      "title": "居中轴心",
+      "category": "变换与组织",
+      "aliases": [
+        "Center Pivot",
+        "居中轴心",
+        "居中枢轴"
+      ],
+      "summary": "把对象的旋转和缩放轴心放到自身包围盒中心，方便旋转、缩放与摆放。",
+      "steps": [
+        "在对象模式选择模型。",
+        "执行 Center Pivot，再查看移动工具的手柄位置。"
+      ],
+      "tips": [
+        "居中的是包围盒中心，未必是视觉重心或几何质心。",
+        "不会把模型移动到世界原点。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/xform.html"
+    },
+    {
+      "id": "edit_pivot",
+      "title": "编辑轴心",
+      "category": "变换与组织",
+      "aliases": [
+        "Edit Pivot",
+        "ToggleEditPivot",
+        "编辑轴心",
+        "编辑枢轴"
+      ],
+      "summary": "单独调整变换操作的中心与朝向，适合让门围绕铰链或物体围绕指定点旋转。",
+      "steps": [
+        "选中对象后按 D 进入轴心编辑。",
+        "移动轴心，完成后再按 D 退出。"
+      ],
+      "tips": [
+        "按住 D 与 V 可以辅助把轴心吸附到顶点。",
+        "退出轴心编辑后再拖动，才是移动模型本身。"
+      ],
+      "shortcut": "D",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/xform.html"
+    },
+    {
+      "id": "duplicate",
+      "title": "复制对象",
+      "category": "变换与组织",
+      "aliases": [
+        "Duplicate",
+        "DuplicateSelection",
+        "复制对象"
+      ],
+      "summary": "创建所选对象的新副本，用于重复建模或保留阶段版本。",
+      "steps": [
+        "选择对象后执行 Duplicate。",
+        "把新副本移开并重命名，确认不是原对象。"
+      ],
+      "tips": [
+        "复制特殊选项可能使用上次设置；普通复制、实例和输入连接的行为不同。"
+      ],
+      "shortcut": "Ctrl+D",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/duplicate.html"
+    },
+    {
+      "id": "duplicate_special",
+      "title": "特殊复制",
+      "category": "变换与组织",
+      "aliases": [
+        "Duplicate Special",
+        "特殊复制"
+      ],
+      "summary": "按设置批量复制，能指定数量、每次的平移旋转缩放以及复制或实例方式。",
+      "steps": [
+        "打开 Duplicate Special 选项。",
+        "设置数量与每个副本的变换增量，执行后检查结果。"
+      ],
+      "tips": [
+        "Instance 共享形状，编辑一个实例的组件会影响其他实例。",
+        "需要独立修改时选择 Copy。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/duplicate.html"
+    },
+    {
+      "id": "group",
+      "title": "编组",
+      "category": "变换与组织",
+      "aliases": [
+        "Group",
+        "GroupSelection",
+        "编组",
+        "创建组"
+      ],
+      "summary": "给多个节点建立共同父组，便于整体移动与管理层级。",
+      "steps": [
+        "选择要归组的对象。",
+        "执行 Group，然后给新组命名。"
+      ],
+      "tips": [
+        "组不是多边形合并；组内网格仍然是独立对象。",
+        "多级缩放可能影响变换，注意父组是否有非均匀缩放。"
+      ],
+      "shortcut": "Ctrl+G",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/group.html"
+    },
+    {
+      "id": "ungroup",
+      "title": "取消编组",
+      "category": "变换与组织",
+      "aliases": [
+        "Ungroup",
+        "UngroupSelection",
+        "取消编组"
+      ],
+      "summary": "移除分组层级，让其中对象回到上一级层级。",
+      "steps": [
+        "在 Outliner 中选择组节点。",
+        "执行 Ungroup 并检查对象是否保持正确位置。"
+      ],
+      "tips": [
+        "组上有动画、约束或额外属性时，应先确认这些信息如何保留。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/ungroup.html"
+    },
+    {
+      "id": "parent",
+      "title": "建立父子关系",
+      "category": "变换与组织",
+      "aliases": [
+        "Parent",
+        "ParentSelection",
+        "建立父子关系",
+        "父子化"
+      ],
+      "summary": "让子对象跟随父对象的变换，适合搭建机械层级和场景组织。",
+      "steps": [
+        "先选子对象，最后选父对象。",
+        "按 P 建立父子关系，在 Outliner 中检查结果。"
+      ],
+      "tips": [
+        "选择顺序决定谁是父对象。",
+        "已有约束、绑定或复杂变换时，检查是否产生双重变换。"
+      ],
+      "shortcut": "P",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/parent.html"
+    },
+    {
+      "id": "unparent",
+      "title": "解除父子关系",
+      "category": "变换与组织",
+      "aliases": [
+        "Unparent",
+        "UnparentSelection",
+        "解除父子关系"
+      ],
+      "summary": "把对象从当前父节点中移出，通常放回世界层级。",
+      "steps": [
+        "选择需要移出的子对象。",
+        "按 Shift+P，检查 Outliner 与世界位置。"
+      ],
+      "tips": [
+        "解除层级不等于删除约束；受约束对象仍可能跟随约束目标。"
+      ],
+      "shortcut": "Shift+P",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/parent.html"
+    },
+    {
+      "id": "delete_history",
+      "title": "删除构造历史",
+      "category": "变换与组织",
+      "aliases": [
+        "Delete History",
+        "Delete by Type: History",
+        "删除历史",
+        "删除构造历史"
+      ],
+      "summary": "把当前建模结果保留下来，移除用于生成它的构造历史节点。",
+      "steps": [
+        "选择已确认建模结果的对象。",
+        "执行 Edit > Delete by Type > History。"
+      ],
+      "tips": [
+        "历史中可能包含蒙皮和变形器；绑定或动画对象应谨慎处理。",
+        "需要只清理建模历史时了解 Non-Deformer History，并先保存版本。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/delete.html"
+    },
+    {
+      "id": "poly_cube",
+      "title": "多边形立方体",
+      "category": "多边形建模",
+      "aliases": [
+        "Polygon Cube",
+        "Create Polygon Cube",
+        "polyCube",
+        "多边形立方体"
+      ],
+      "summary": "创建立方体基础网格，适合盒体、家具和硬表面块面起形。",
+      "steps": [
+        "执行 Create > Polygon Primitives > Cube。",
+        "在输入节点中调整尺寸与分段。"
+      ],
+      "tips": [
+        "先用较少分段控制大形，需要局部细节时再增加边线。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyCube.html"
+    },
+    {
+      "id": "poly_sphere",
+      "title": "多边形球体",
+      "category": "多边形建模",
+      "aliases": [
+        "Polygon Sphere",
+        "Create Polygon Sphere",
+        "polySphere",
+        "多边形球体"
+      ],
+      "summary": "创建球形网格，适合圆形零件和有机模型基础形。",
+      "steps": [
+        "创建球体。",
+        "根据用途设置轴向与高度分段，再调整整体比例。"
+      ],
+      "tips": [
+        "经纬球两极有密集三角面；需要均匀细分时考虑其他拓扑起形方式。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySphere.html"
+    },
+    {
+      "id": "poly_cylinder",
+      "title": "多边形圆柱",
+      "category": "多边形建模",
+      "aliases": [
+        "Polygon Cylinder",
+        "Create Polygon Cylinder",
+        "polyCylinder",
+        "多边形圆柱"
+      ],
+      "summary": "创建圆柱网格，常用于管件、柱体和机械轴。",
+      "steps": [
+        "创建圆柱并设置半径、高度与轴向分段。",
+        "根据后续操作决定端盖分段。"
+      ],
+      "tips": [
+        "端盖可能包含多边形或三角面；需要变形时应规划端部布线。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyCylinder.html"
+    },
+    {
+      "id": "poly_plane",
+      "title": "多边形平面",
+      "category": "多边形建模",
+      "aliases": [
+        "Polygon Plane",
+        "Create Polygon Plane",
+        "polyPlane",
+        "多边形平面"
+      ],
+      "summary": "创建平面网格，可作为地面、布料或逐步挤出的起始面。",
+      "steps": [
+        "创建平面。",
+        "设置宽高及分段，必要时旋转到合适方向。"
+      ],
+      "tips": [
+        "平面没有实体厚度；打印或实体制造前需要按用途封闭和加厚。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyPlane.html"
+    },
+    {
+      "id": "extrude",
+      "title": "挤出",
+      "category": "多边形建模",
+      "aliases": [
+        "Extrude",
+        "Extrude Face",
+        "PolyExtrude",
+        "polyExtrudeFacet",
+        "polyExtrudeEdge",
+        "挤出",
+        "挤压"
+      ],
+      "summary": "从选中的面或边生成新几何，适合拉出厚度、分支、边框与连续结构。",
+      "steps": [
+        "选择面或边，再执行 Extrude。",
+        "调整 Thickness、Local Translate、Offset 等参数。"
+      ],
+      "tips": [
+        "重复执行但不移动可能产生重叠几何；失败后先撤销再重试。",
+        "Keep Faces Together 决定相邻面是否保持连接。"
+      ],
+      "shortcut": "Ctrl+E",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyExtrudeFacet.html"
+    },
+    {
+      "id": "bevel",
+      "title": "倒角",
+      "category": "多边形建模",
+      "aliases": [
+        "Bevel",
+        "BevelPolygon",
+        "polyBevel3",
+        "performPolyBevel",
+        "倒角"
+      ],
+      "summary": "把尖锐边切成一条或多条过渡面，让模型边缘更真实，也便于形成高光。",
+      "steps": [
+        "选择需要处理的边。",
+        "执行 Bevel，再调整宽度 Fraction/Offset 和 Segments。"
+      ],
+      "tips": [
+        "宽度过大会让窄小区域重叠；先用较小数值。",
+        "细分前检查拐角与狭长面，不要只凭平滑显示判断。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyBevel3.html"
+    },
+    {
+      "id": "multi_cut",
+      "title": "多切割工具",
+      "category": "多边形建模",
+      "aliases": [
+        "Multi-Cut",
+        "Multi-Cut Tool",
+        "dR_multiCutTool",
+        "多切割",
+        "多重切割"
+      ],
+      "summary": "在网格上交互添加切线、插入边循环或切分表面，用于建立需要的布线。",
+      "steps": [
+        "启用 Multi-Cut，在顶点或边上单击设置切点。",
+        "完成切线后确认操作，再检查新增边的连接。"
+      ],
+      "tips": [
+        "切线应服务于轮廓和变形；避免无目的地制造细碎面。",
+        "工具内修饰键功能依版本和设置有所不同，可查看工具设置。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySplit.html"
+    },
+    {
+      "id": "quad_draw",
+      "title": "四边形绘制",
+      "category": "多边形建模",
+      "aliases": [
+        "Quad Draw",
+        "Quad Draw Tool",
+        "dR_quadDrawTool",
+        "四边形绘制"
+      ],
+      "summary": "在参考表面上逐步铺设四边形，常用于高模重拓扑。",
+      "steps": [
+        "将参考高模设为 Live。",
+        "启用 Quad Draw，放置点并建立四边面，再逐步扩展。"
+      ],
+      "tips": [
+        "新网格与参考高模是不同对象；不要把参考表面当成新拓扑。",
+        "完成后关闭 Live，并检查边流、密度和薄片区域。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/makeLive.html"
+    },
+    {
+      "id": "target_weld",
+      "title": "目标焊接",
+      "category": "多边形建模",
+      "aliases": [
+        "Target Weld",
+        "Target Weld Tool",
+        "MTKTargetWeldTool",
+        "MergeVertexTool",
+        "dR_targetWeldTool",
+        "weld_NEX32",
+        "目标焊接",
+        "目标焊接工具"
+      ],
+      "summary": "把一个顶点或边拖到目标上并焊接，用于交互清理接缝与收拢拓扑。",
+      "steps": [
+        "选择网格并启用 Target Weld。",
+        "从源顶点拖到目标顶点，确认合并位置。"
+      ],
+      "tips": [
+        "如果是两个独立网格，通常需要先 Combine。",
+        "操作会改变拓扑，焊接前观察周围面是否会塌陷或重叠。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMergeVertex.html"
+    },
+    {
+      "id": "merge_vertices",
+      "title": "合并顶点",
+      "category": "多边形建模",
+      "aliases": [
+        "Merge",
+        "Merge Vertices",
+        "PolyMerge",
+        "polyMergeVertex",
+        "合并顶点",
+        "合并"
+      ],
+      "summary": "把距离阈值内的所选顶点焊接成共用顶点，常用于清理接缝。",
+      "steps": [
+        "只选择需要焊接的顶点。",
+        "打开 Merge 选项，设置小范围 Threshold 后执行。"
+      ],
+      "tips": [
+        "阈值过大会合并不该相连的部分。",
+        "合并后检查是否产生非流形或退化面；仅 Combine 不会焊接顶点。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMergeVertex.html"
+    },
+    {
+      "id": "merge_center",
+      "title": "合并到中心",
+      "category": "多边形建模",
+      "aliases": [
+        "Merge to Center",
+        "polyMergeToCenter",
+        "合并到中心"
+      ],
+      "summary": "将所选顶点收拢并合并到它们的中心位置，常用于封口和简化局部结构。",
+      "steps": [
+        "选择要收拢的顶点。",
+        "执行 Merge to Center，观察周围面的变化。"
+      ],
+      "tips": [
+        "会改变轮廓和布线；不要把整个高密度区域一次收拢。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMergeVertex.html"
+    },
+    {
+      "id": "bridge",
+      "title": "桥接",
+      "category": "多边形建模",
+      "aliases": [
+        "Bridge",
+        "BridgeEdge",
+        "polyBridgeEdge",
+        "桥接"
+      ],
+      "summary": "在两个开放边界之间建立连接面，适合连接管口或局部缺口。",
+      "steps": [
+        "确保边界属于同一个网格；独立网格先 Combine。",
+        "选择两组边界边后执行 Bridge，调整 Divisions 与 Twist。"
+      ],
+      "tips": [
+        "边数一致、顺序合理时通常更容易得到干净结果。",
+        "桥接适用于开放边界，不会自动解决重叠或封闭面。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyBridgeEdge.html"
+    },
+    {
+      "id": "combine",
+      "title": "合并网格对象",
+      "category": "多边形建模",
+      "aliases": [
+        "Combine",
+        "CombinePolygons",
+        "polyUnite",
+        "组合网格",
+        "结合"
+      ],
+      "summary": "把多个网格装进同一个网格对象，方便继续桥接、焊接和整体编辑。",
+      "steps": [
+        "在对象模式选择多个多边形网格。",
+        "执行 Mesh > Combine。"
+      ],
+      "tips": [
+        "Combine 不会自动焊接接缝，也不会自动删除内部重叠面。",
+        "需要接成连续表面时继续 Merge 或 Bridge。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyUnite.html"
+    },
+    {
+      "id": "separate",
+      "title": "分离网格壳",
+      "category": "多边形建模",
+      "aliases": [
+        "Separate",
+        "SeparatePolygon",
+        "polySeparate",
+        "分离"
+      ],
+      "summary": "把同一网格中互不连通的几何壳分成独立对象。",
+      "steps": [
+        "选择包含多个不连通壳的网格。",
+        "执行 Mesh > Separate。"
+      ],
+      "tips": [
+        "相连的区域不会仅凭 Separate 分开；需要先提取或断开连接。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySeparate.html"
+    },
+    {
+      "id": "extract_faces",
+      "title": "提取面",
+      "category": "多边形建模",
+      "aliases": [
+        "Extract",
+        "Extract Face",
+        "polyChipOff",
+        "提取面",
+        "提取"
+      ],
+      "summary": "把选中的面从原网格中分离，用于拆件、独立面片和分层结构。",
+      "steps": [
+        "选择需要分离的面。",
+        "执行 Extract，并检查是否得到独立对象或独立壳。"
+      ],
+      "tips": [
+        "提取后原模型可能留下开放边界。",
+        "复制面与提取面的结果不同：提取会从原连接中拆出选区。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyChipOff.html"
+    },
+    {
+      "id": "duplicate_faces",
+      "title": "复制面",
+      "category": "多边形建模",
+      "aliases": [
+        "Duplicate Face",
+        "polyDuplicateFacet",
+        "复制面"
+      ],
+      "summary": "从选中的网格面生成副本，常用于提取独立覆盖片或制作局部结构，同时保留原来的面。",
+      "steps": [
+        "先切换到面模式并选中目标面。",
+        "执行 Duplicate Face，按选项设置复制后的偏移或分离方式。"
+      ],
+      "tips": [
+        "新面可能与原面完全重叠，需要移动或检查 Outliner 才能看清。",
+        "它与对象模式的 Ctrl+D、以及移走原面连接的 Extract 不同。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyDuplicateFacet.html"
+    },
+    {
+      "id": "mirror_mesh",
+      "title": "镜像网格",
+      "category": "多边形建模",
+      "aliases": [
+        "Mirror",
+        "MirrorPolygonGeometry",
+        "polyMirrorFace",
+        "performPolyMirror",
+        "镜像网格",
+        "镜像"
+      ],
+      "summary": "沿指定平面生成镜像几何，可把半边模型补成对称整体。",
+      "steps": [
+        "打开 Mirror 选项，设置轴向、方向和镜像平面。",
+        "检查中线后再设置合并接缝的阈值。"
+      ],
+      "tips": [
+        "世界坐标与对象坐标的镜像平面可能不同。",
+        "接缝不闭合时检查中线顶点位置；不要只增大合并阈值。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMirrorFace.html"
+    },
+    {
+      "id": "smooth_mesh",
+      "title": "平滑细分网格",
+      "category": "多边形建模",
+      "aliases": [
+        "Smooth",
+        "SmoothPolygon",
+        "polySmooth",
+        "performPolySmooth",
+        "平滑网格",
+        "平滑"
+      ],
+      "summary": "实际增加多边形数量并平滑形状，用于最终细分或需要实体几何的流程。",
+      "steps": [
+        "先检查低模布线。",
+        "执行 Mesh > Smooth，先用较低 Divisions 观察结果。"
+      ],
+      "tips": [
+        "面数可能快速增加；高密度模型上先保存版本。",
+        "按 3 是平滑预览，与实际 Smooth 并不相同。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySmooth.html"
+    },
+    {
+      "id": "smooth_preview",
+      "title": "平滑网格预览",
+      "category": "多边形建模",
+      "aliases": [
+        "Smooth Mesh Preview",
+        "DisplaySmoothness3",
+        "平滑网格预览"
+      ],
+      "summary": "在视图里预览细分后的外观，保留原始控制网格便于继续建模。",
+      "steps": [
+        "选择网格，按 3 显示平滑预览。",
+        "按 1 返回原始网格，按 2 查看控制笼与预览。"
+      ],
+      "tips": [
+        "导出软件是否保留预览取决于格式和设置；需要实际多边形时进行转换或 Smooth。"
+      ],
+      "shortcut": "1 / 2 / 3",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/displaySmoothness.html"
+    },
+    {
+      "id": "insert_edge_loop",
+      "title": "插入边循环",
+      "category": "多边形建模",
+      "aliases": [
+        "Insert Edge Loop Tool",
+        "Split Edge Ring Tool",
+        "插入边循环"
+      ],
+      "summary": "沿一圈相邻四边面增加边线，常用于支撑细分轮廓和增加局部控制。",
+      "steps": [
+        "启用 Insert Edge Loop Tool。",
+        "在网格边上单击或拖动，放置新边循环。"
+      ],
+      "tips": [
+        "三角面、极点或开放边界可能使边循环中断。",
+        "支撑线过密容易产生硬折和夹痕。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySplitRing.html"
+    },
+    {
+      "id": "offset_edge_loop",
+      "title": "偏移边循环",
+      "category": "多边形建模",
+      "aliases": [
+        "Offset Edge Loop Tool",
+        "偏移边循环"
+      ],
+      "summary": "在选定边循环两侧生成偏移边线，适合增加支撑边。",
+      "steps": [
+        "选择合适的边循环。",
+        "启用工具并拖动设置两侧偏移宽度。"
+      ],
+      "tips": [
+        "交叉和窄小区域容易产生拥挤拓扑，完成后检查拐角。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySplitRing.html"
+    },
+    {
+      "id": "slide_edge",
+      "title": "滑动边",
+      "category": "多边形建模",
+      "aliases": [
+        "Slide Edge Tool",
+        "滑动边工具"
+      ],
+      "summary": "沿邻接表面移动边的位置，尽量维持已有轮廓，便于调整布线间距。",
+      "steps": [
+        "选择需要移动的边。",
+        "启用 Slide Edge Tool，拖动调整位置。"
+      ],
+      "tips": [
+        "滑动范围受邻接拓扑限制；出现挤压时先检查终点与三角面。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySlideEdge.html"
+    },
+    {
+      "id": "append_polygon",
+      "title": "附加多边形",
+      "category": "多边形建模",
+      "aliases": [
+        "Append to Polygon Tool",
+        "附加到多边形工具"
+      ],
+      "summary": "从已有开放边界补建新多边形，适合手动补洞或继续铺面。",
+      "steps": [
+        "启用工具后单击已有边界边。",
+        "按顺序指定新面轮廓，确认完成。"
+      ],
+      "tips": [
+        "保持顶点顺序与法线方向一致，避免交叉多边形。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyAppend.html"
+    },
+    {
+      "id": "fill_hole",
+      "title": "填充洞口",
+      "category": "多边形建模",
+      "aliases": [
+        "Fill Hole",
+        "polyCloseBorder",
+        "填充洞口",
+        "填充孔"
+      ],
+      "summary": "给网格开放边界补面，用于封闭缺口。",
+      "steps": [
+        "选择需要封闭的边界边。",
+        "执行 Fill Hole，再检查新增面。"
+      ],
+      "tips": [
+        "大洞往往会补成多边形面；需要细分或变形时应重新布成合适拓扑。",
+        "填洞不代表自动通过封闭流形检查。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyCloseBorder.html"
+    },
+    {
+      "id": "delete_edge_vertex",
+      "title": "删除边与关联顶点",
+      "category": "多边形建模",
+      "aliases": [
+        "Delete Edge/Vertex",
+        "DeleteEdge",
+        "polyDelEdge",
+        "删除边/顶点"
+      ],
+      "summary": "溶解选中的网格边，并按操作设置清理相关顶点，常用于减少多余布线。",
+      "steps": [
+        "在边模式选择多余边线。",
+        "执行 Delete Edge/Vertex，检查表面是否保留。"
+      ],
+      "tips": [
+        "边界边、交叉拓扑或非流形处的行为可能不同。",
+        "不要与直接删除面混淆；删除后检查是否出现多边形面。"
+      ],
+      "shortcut": "Ctrl+Delete（默认边删除）",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyDelEdge.html"
+    },
+    {
+      "id": "collapse",
+      "title": "塌陷组件",
+      "category": "多边形建模",
+      "aliases": [
+        "Collapse",
+        "CollapseEdge",
+        "polyCollapseEdge",
+        "塌陷"
+      ],
+      "summary": "将所选边或面收拢到较少组件，适合局部简化和收口。",
+      "steps": [
+        "选择需要压缩的局部组件。",
+        "执行 Collapse，观察轮廓与相邻面。"
+      ],
+      "tips": [
+        "会显著改变拓扑，可能产生三角面或退化结构；需要时立即撤销。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyCollapseEdge.html"
+    },
+    {
+      "id": "poke",
+      "title": "中心插点",
+      "category": "多边形建模",
+      "aliases": [
+        "Poke",
+        "PokePolygon",
+        "polyPoke",
+        "中心插点",
+        "刺破"
+      ],
+      "summary": "在选中面的中心创建顶点，并将面拆成围绕中心的三角面。",
+      "steps": [
+        "选择一个或多个面。",
+        "执行 Poke，并根据需要移动新中心点。"
+      ],
+      "tips": [
+        "会引入三角形扇面，通常不适合直接作为有机变形的规则四边拓扑。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyPoke.html"
+    },
+    {
+      "id": "triangulate",
+      "title": "三角化",
+      "category": "多边形建模",
+      "aliases": [
+        "Triangulate",
+        "TriangulatePolygon",
+        "polyTriangulate",
+        "三角化"
+      ],
+      "summary": "将多边形面拆为三角面，常用于游戏导出、烘焙一致性或检查非平面面。",
+      "steps": [
+        "选择需要转换的面或网格。",
+        "执行 Triangulate，并检查三角线方向。"
+      ],
+      "tips": [
+        "烘焙前后改变三角化方式可能改变切线结果。",
+        "若仍需四边面建模，先保留未三角化版本。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyTriangulate.html"
+    },
+    {
+      "id": "quadrangulate",
+      "title": "四边化",
+      "category": "多边形建模",
+      "aliases": [
+        "Quadrangulate",
+        "QuadrangulatePolygon",
+        "polyQuad",
+        "四边化"
+      ],
+      "summary": "尝试把相邻三角面合成四边面，适合清理部分三角化网格。",
+      "steps": [
+        "选择网格或三角面。",
+        "执行 Quadrangulate，按角度等选项调整结果。"
+      ],
+      "tips": [
+        "不会自动生成理想的重拓扑边流；结果仍需要人工检查。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyQuad.html"
+    },
+    {
+      "id": "reduce",
+      "title": "减少多边形",
+      "category": "多边形建模",
+      "aliases": [
+        "Reduce",
+        "ReducePolygon",
+        "polyReduce",
+        "减少多边形",
+        "减面"
+      ],
+      "summary": "在尽量维持形状的前提下减少面数，适合预览、远景或后续重拓扑准备。",
+      "steps": [
+        "先复制或保存原网格。",
+        "执行 Reduce，逐步调整保留比例并比较轮廓。"
+      ],
+      "tips": [
+        "细节、UV、薄片和边界可能受影响；不要只检查总面数。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyReduce.html"
+    },
+    {
+      "id": "cleanup",
+      "title": "网格清理",
+      "category": "多边形建模",
+      "aliases": [
+        "Cleanup",
+        "CleanupPolygon",
+        "polyCleanupArgList",
+        "网格清理",
+        "清理多边形"
+      ],
+      "summary": "按条件检查或修复非流形、零面积面等拓扑问题。",
+      "steps": [
+        "打开 Cleanup 选项。",
+        "建议先选择只选中问题组件的模式，定位问题后再决定修复方式。"
+      ],
+      "tips": [
+        "自动清理可能改变几何；处理前保存副本。",
+        "通过清理并不等同于通过打印或绑定的全部要求。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyInfo.html"
+    },
+    {
+      "id": "boolean_union",
+      "title": "布尔并集",
+      "category": "多边形建模",
+      "aliases": [
+        "Boolean Union",
+        "Booleans Union",
+        "polyCBoolOp",
+        "布尔并集"
+      ],
+      "summary": "将相交实体组合为一个外表面，适合硬表面块体合成。",
+      "steps": [
+        "选择参与运算的网格。",
+        "执行 Booleans > Union，然后检查交界处。"
+      ],
+      "tips": [
+        "封闭、法线一致的输入通常更可靠。",
+        "布尔结果常需要清理多边形与支撑线，才适合继续细分。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyCBoolOp.html"
+    },
+    {
+      "id": "boolean_difference",
+      "title": "布尔差集",
+      "category": "多边形建模",
+      "aliases": [
+        "Boolean Difference",
+        "Booleans Difference",
+        "布尔差集"
+      ],
+      "summary": "用一个物体从另一个物体中切掉体积，适合开槽和打孔。",
+      "steps": [
+        "先选需要保留的主体，再选用于切割的物体。",
+        "执行 Difference，检查切割结果。"
+      ],
+      "tips": [
+        "选择顺序会影响结果。",
+        "共面、薄片或非流形输入可能造成失败；先保留原物体副本。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyCBoolOp.html"
+    },
+    {
+      "id": "remesh",
+      "title": "重新网格化",
+      "category": "多边形建模",
+      "aliases": [
+        "Remesh",
+        "RemeshPolygon",
+        "polyRemesh",
+        "重新网格化"
+      ],
+      "summary": "按目标边长重建三角网格，常作为复杂网格整理或重拓扑的准备步骤。",
+      "steps": [
+        "选择网格并打开 Remesh 选项。",
+        "从适中的目标边长开始，比较细节保留与面数。"
+      ],
+      "tips": [
+        "目标边长太小会大幅增加面数。",
+        "不要把重新网格化当成自动生成适合动画的边流。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyRemesh.html"
+    },
+    {
+      "id": "retopologize",
+      "title": "自动重拓扑",
+      "category": "多边形建模",
+      "aliases": [
+        "Retopologize",
+        "RetopologizePolygon",
+        "polyRetopo",
+        "自动重拓扑",
+        "重拓扑"
+      ],
+      "summary": "为已有表面重新生成较规则的拓扑，可用于高模整理和后续编辑。",
+      "steps": [
+        "先保存高模副本。",
+        "打开 Retopologize 选项，设置目标面数并执行，再比较轮廓和细节。"
+      ],
+      "tips": [
+        "自动结果未必符合关节变形、面部动画或硬边控制，需要继续检查边流。",
+        "不同 Maya 版本的算法和选项可能不同。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyRetopo.html"
+    },
+    {
+      "id": "sculpt_tool",
+      "title": "雕刻工具",
+      "category": "多边形建模",
+      "aliases": [
+        "Sculpt Geometry Tool",
+        "Sculpt Tool",
+        "雕刻几何体工具"
+      ],
+      "summary": "用笔刷直接推拉网格表面，适合调整局部体积与轮廓。",
+      "steps": [
+        "选择有足够分辨率的网格。",
+        "启用雕刻工具，先用较低强度试刷。"
+      ],
+      "tips": [
+        "笔刷效果依赖已有顶点密度，不会自动提供无限细节。",
+        "确认笔刷模式，避免误用平滑或反向效果。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/artPuttyCtx.html"
+    },
+    {
+      "id": "uv_editor",
+      "title": "UV 编辑器",
+      "category": "UV与法线",
+      "aliases": [
+        "UV Editor",
+        "TextureViewWindow",
+        "UVTextureEditor",
+        "textureWindow",
+        "UV 编辑器"
+      ],
+      "summary": "查看和编辑贴图坐标，把三维表面展开到二维空间。",
+      "steps": [
+        "选择网格后打开 UV > UV Editor。",
+        "切换 UV 或 UV Shell 模式，检查展开与贴图分布。"
+      ],
+      "tips": [
+        "移动 UV 不会移动模型顶点，但会改变贴图落在表面的位置。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/textureWindow.html"
+    },
+    {
+      "id": "uv_planar",
+      "title": "平面映射 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Planar",
+        "Planar Mapping",
+        "PlanarProjection",
+        "polyPlanarProjection",
+        "平面映射"
+      ],
+      "summary": "从一个方向把表面投射到平面 UV，适合地面、牌子和比较平坦的区域。",
+      "steps": [
+        "选择需要投射的面。",
+        "设置正确的投射轴，再执行 Planar。"
+      ],
+      "tips": [
+        "侧面可能被挤成一条线；复杂形体需要切缝并展开。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyProjection.html"
+    },
+    {
+      "id": "uv_cylindrical",
+      "title": "圆柱映射 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Cylindrical",
+        "Cylindrical Mapping",
+        "CylindricalProjection",
+        "圆柱映射"
+      ],
+      "summary": "按圆柱形投射 UV，适合瓶身、管状侧面和柱体。",
+      "steps": [
+        "选择圆柱侧面。",
+        "调整投射轴和接缝位置，必要时把端盖单独展开。"
+      ],
+      "tips": [
+        "圆柱端面容易压缩；不要只靠一个圆柱投射处理整个封闭物体。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyProjection.html"
+    },
+    {
+      "id": "uv_automatic",
+      "title": "自动映射 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Automatic",
+        "Automatic Mapping",
+        "AutomaticProjection",
+        "polyAutoProjection",
+        "自动映射"
+      ],
+      "summary": "从多个方向投射并生成 UV 壳，适合快速起步和简单硬表面。",
+      "steps": [
+        "选择网格或面。",
+        "执行 Automatic，再在 UV Editor 中检查壳的数量与接缝。"
+      ],
+      "tips": [
+        "自动映射可能产生很多小壳，需要继续缝合、展开和排布。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyAutoProjection.html"
+    },
+    {
+      "id": "uv_cut",
+      "title": "切开 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Cut UVs",
+        "Cut UV Edges",
+        "polyMapCut",
+        "切开 UV",
+        "切割UV"
+      ],
+      "summary": "沿选中网格边切断 UV 连接，用来安排展开接缝。",
+      "steps": [
+        "在 UV 编辑器或模型上选择目标边。",
+        "执行 Cut，再检查 UV 壳是否按预期分开。"
+      ],
+      "tips": [
+        "只切开 UV，不会切断三维网格。",
+        "接缝应尽量安排在不明显或形体转折处。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMapCut.html"
+    },
+    {
+      "id": "uv_sew",
+      "title": "缝合 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Sew UVs",
+        "Sew UV Edges",
+        "polyMapSew",
+        "缝合 UV"
+      ],
+      "summary": "把同一网格边两侧分离的 UV 接回去，用于减少不必要的接缝。",
+      "steps": [
+        "选择对应的 UV 边。",
+        "执行 Sew，并观察壳是否正确连接。"
+      ],
+      "tips": [
+        "只对拓扑上对应的接缝有效；不相邻的任意两条 UV 边不会凭空焊接网格。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMapSew.html"
+    },
+    {
+      "id": "uv_move_sew",
+      "title": "移动并缝合 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Move and Sew",
+        "Move and Sew UVs",
+        "MoveSewUVs",
+        "polyMapSewMove",
+        "移动并缝合"
+      ],
+      "summary": "将 UV 壳移动到对应接缝处并缝合，方便把分开的投射片拼起来。",
+      "steps": [
+        "选择壳边界上需要连接的边。",
+        "执行 Move and Sew，再检查壳是否翻转或产生重叠。"
+      ],
+      "tips": [
+        "结果依赖被选边与壳的大小关系；复杂选择可分段处理。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyMapSewMove.html"
+    },
+    {
+      "id": "uv_unfold",
+      "title": "展开 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Unfold",
+        "UnfoldUV",
+        "u3dUnfold",
+        "展开 UV"
+      ],
+      "summary": "在已有接缝基础上舒展 UV，尽量减小贴图拉伸。",
+      "steps": [
+        "先切好合理接缝并选择 UV 壳。",
+        "执行 Unfold，配合棋盘格检查变形。"
+      ],
+      "tips": [
+        "封闭且无接缝的复杂壳难以摊平。",
+        "有意保留的形状可按需要固定部分 UV。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/u3dUnfold.html"
+    },
+    {
+      "id": "uv_optimize",
+      "title": "优化 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Optimize UVs",
+        "OptimizeUV",
+        "u3dOptimize",
+        "优化 UV"
+      ],
+      "summary": "逐步松弛 UV 的局部布局，减轻展开后的拉伸和挤压。",
+      "steps": [
+        "选择需要改善的 UV。",
+        "执行 Optimize，边调整边检查棋盘格。"
+      ],
+      "tips": [
+        "优化可能改变边界或局部布局；重要对齐位置应固定或限制选择。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/u3dOptimize.html"
+    },
+    {
+      "id": "uv_layout",
+      "title": "排布 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Layout",
+        "Layout UVs",
+        "LayoutUV",
+        "u3dLayout",
+        "排布 UV",
+        "布局UV"
+      ],
+      "summary": "把 UV 壳整理到指定贴图区间，并按设置控制缩放、旋转与留白。",
+      "steps": [
+        "先完成切缝与展开，再选择需要排布的壳。",
+        "设置分辨率和壳间留白后执行 Layout。"
+      ],
+      "tips": [
+        "留白不足会造成贴图边缘串色。",
+        "使用 UDIM 时检查目标区间，避免把多个区间意外打包到同一区间。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/u3dLayout.html"
+    },
+    {
+      "id": "uv_flip",
+      "title": "翻转 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "Flip UVs",
+        "polyFlipUV",
+        "翻转 UV"
+      ],
+      "summary": "沿二维轴翻转 UV，可修正镜像方向或建立对称贴图布局。",
+      "steps": [
+        "选择 UV 壳。",
+        "按需要选择水平或垂直翻转，再用文字或方向图案检查。"
+      ],
+      "tips": [
+        "镜像 UV 可能影响切线空间法线贴图；烘焙与目标引擎设置应保持一致。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyFlipUV.html"
+    },
+    {
+      "id": "soften_edge",
+      "title": "软化边法线",
+      "category": "UV与法线",
+      "aliases": [
+        "Soften Edge",
+        "polySoftEdge",
+        "软化边"
+      ],
+      "summary": "让相邻面的顶点法线在边上平滑过渡，改善圆滑表面的明暗连续性。",
+      "steps": [
+        "选择边或网格。",
+        "执行 Mesh Display > Soften Edge。"
+      ],
+      "tips": [
+        "改变的是着色法线，不会增加面数，也不会改变轮廓。",
+        "硬表面拐角可能需要保留硬边或加入倒角。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySoftEdge.html"
+    },
+    {
+      "id": "harden_edge",
+      "title": "硬化边法线",
+      "category": "UV与法线",
+      "aliases": [
+        "Harden Edge",
+        "硬化边"
+      ],
+      "summary": "在边上分开两侧法线，形成清晰的明暗折线。",
+      "steps": [
+        "选择需要保留折面的边。",
+        "执行 Mesh Display > Harden Edge。"
+      ],
+      "tips": [
+        "硬边并不是几何倒角；真实边缘高光通常仍需要适当几何过渡。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polySoftEdge.html"
+    },
+    {
+      "id": "reverse_normals",
+      "title": "反转法线",
+      "category": "UV与法线",
+      "aliases": [
+        "Reverse Normals",
+        "ReversePolygonNormals",
+        "polyNormal",
+        "反转法线"
+      ],
+      "summary": "把选中面的朝向翻转，用于修正内外方向颠倒的表面。",
+      "steps": [
+        "显示面法线或启用背面剔除确认方向。",
+        "选择错误面后执行 Reverse。"
+      ],
+      "tips": [
+        "整个封闭物体应保持一致的外侧方向。",
+        "不要用双面显示来掩盖实际反面问题。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyNormal.html"
+    },
+    {
+      "id": "conform_normals",
+      "title": "统一法线方向",
+      "category": "UV与法线",
+      "aliases": [
+        "Conform Normals",
+        "ConformPolygonNormals",
+        "统一法线方向"
+      ],
+      "summary": "尝试让连接表面的法线朝向一致，用于修复局部面方向混乱。",
+      "steps": [
+        "选择需要修复的网格。",
+        "执行 Conform，再确认整体朝向是否向外。"
+      ],
+      "tips": [
+        "统一后仍可能整体朝内；必要时再整体 Reverse。",
+        "非流形网格应先修复拓扑。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyNormal.html"
+    },
+    {
+      "id": "unlock_normals",
+      "title": "解锁法线",
+      "category": "UV与法线",
+      "aliases": [
+        "Unlock Normals",
+        "解锁法线"
+      ],
+      "summary": "解除显式顶点法线锁定，让后续软硬边等操作可以重新计算法线。",
+      "steps": [
+        "选择网格或相关顶点。",
+        "执行 Unlock Normals，再按需要重新设置软硬边。"
+      ],
+      "tips": [
+        "可能改变导入模型刻意制作的自定义法线；操作前保留副本。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/polyNormalPerVertex.html"
+    },
+    {
+      "id": "set_key",
+      "title": "设置关键帧",
+      "category": "动画",
+      "aliases": [
+        "Set Key",
+        "Set Keyframe",
+        "设置关键帧"
+      ],
+      "summary": "把当前时间的属性值记录为关键帧，让物体在不同时间之间产生动画。",
+      "steps": [
+        "将时间滑块移到目标帧，调整对象。",
+        "按 S 设置关键帧，再移动到另一帧修改并设键。"
+      ],
+      "tips": [
+        "S 通常会给所选对象的可设键属性设键；只需特定通道时在通道栏中单独操作。"
+      ],
+      "shortcut": "S",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/setKeyframe.html"
+    },
+    {
+      "id": "auto_key",
+      "title": "自动关键帧",
+      "category": "动画",
+      "aliases": [
+        "Auto Keyframe",
+        "Auto Key",
+        "ToggleAutoKey",
+        "自动关键帧"
+      ],
+      "summary": "在自动设键开启时，为已有动画通道的后续修改自动增加关键帧。",
+      "steps": [
+        "先给需要的属性建立初始关键帧。",
+        "开启 Auto Key，移动时间并修改已有动画属性。"
+      ],
+      "tips": [
+        "开启后移动物体可能意外改动画；非动画编辑时检查开关状态。",
+        "它不替代第一次手动设键。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/autoKeyframe.html"
+    },
+    {
+      "id": "graph_editor",
+      "title": "曲线编辑器",
+      "category": "动画",
+      "aliases": [
+        "Graph Editor",
+        "GraphEditorWindow",
+        "曲线编辑器"
+      ],
+      "summary": "用曲线查看和调整关键帧数值、时间与插值，适合精修运动节奏。",
+      "steps": [
+        "选择有动画的对象并打开 Graph Editor。",
+        "选中通道，拖动关键帧或调整切线。"
+      ],
+      "tips": [
+        "先确认正在编辑的通道，避免同时改到不相关属性。",
+        "平坦位置曲线不代表没有旋转或缩放动画。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/animCurveEditor.html"
+    },
+    {
+      "id": "dope_sheet",
+      "title": "摄影表",
+      "category": "动画",
+      "aliases": [
+        "Dope Sheet",
+        "DopeSheetEditor",
+        "DopeSheetEditorWindow",
+        "摄影表"
+      ],
+      "summary": "把动画关键帧按通道和时间排列，便于整体调整节奏与时间间隔。",
+      "steps": [
+        "选择动画对象并打开 Dope Sheet。",
+        "框选一段关键帧，移动或缩放它们的时间分布。"
+      ],
+      "tips": [
+        "适合调时间，不适合精细观察数值插值；数值曲线可到 Graph Editor 查看。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/dopeSheetEditor.html"
+    },
+    {
+      "id": "time_slider",
+      "title": "时间滑块",
+      "category": "动画",
+      "aliases": [
+        "Time Slider",
+        "timeControl",
+        "时间滑块"
+      ],
+      "summary": "显示当前帧和关键帧位置，是浏览、选择和调整动画时间的主要区域。",
+      "steps": [
+        "拖动时间滑块查看不同帧。",
+        "在关键帧标记处检查对象姿态。"
+      ],
+      "tips": [
+        "拖动时间只改变当前时刻；编辑对象是否设键取决于手动设键和 Auto Key 状态。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/timeControl.html"
+    },
+    {
+      "id": "playback",
+      "title": "播放动画",
+      "category": "动画",
+      "aliases": [
+        "Play Forward",
+        "PlayButton",
+        "play",
+        "播放动画",
+        "向前播放"
+      ],
+      "summary": "在播放范围内预览动画，检查节奏和整体动作。",
+      "steps": [
+        "设置合适的播放起止范围。",
+        "单击向前播放，再单击停止。"
+      ],
+      "tips": [
+        "复杂场景可能无法实时播放，判断时长时检查播放速度设置。",
+        "更稳定的预览可以使用 Playblast。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/play.html"
+    },
+    {
+      "id": "playblast",
+      "title": "预览拍屏",
+      "category": "动画",
+      "aliases": [
+        "Playblast",
+        "预览拍屏",
+        "动画预览"
+      ],
+      "summary": "把视图动画录成预览，用于检查动作和交流，无需最终渲染。",
+      "steps": [
+        "设置摄像机视角与播放范围。",
+        "打开 Playblast 选项，设置输出路径、尺寸和格式后生成。"
+      ],
+      "tips": [
+        "它记录视图显示效果，不能代表最终灯光和材质渲染。",
+        "先检查输出路径，避免覆盖需要保留的预览。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/playblast.html"
+    },
+    {
+      "id": "bake_animation",
+      "title": "烘焙动画",
+      "category": "动画",
+      "aliases": [
+        "Bake Simulation",
+        "bakeResults",
+        "烘焙动画",
+        "烘焙模拟"
+      ],
+      "summary": "把约束、表达式或模拟计算的结果采样为关键帧，方便导出或交接。",
+      "steps": [
+        "选择需要烘焙的对象与通道。",
+        "设置准确的帧范围和采样间隔，烘焙后对比动作。"
+      ],
+      "tips": [
+        "烘焙不一定自动移除原驱动；确认结果后再按工作流处理约束。",
+        "对长时间范围先保存版本，避免生成过量关键帧。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/bakeResults.html"
+    },
+    {
+      "id": "linear_tangent",
+      "title": "线性切线",
+      "category": "动画",
+      "aliases": [
+        "Linear Tangents",
+        "Tangents Linear",
+        "SetTangentsToLinear",
+        "线性切线"
+      ],
+      "summary": "让关键帧之间按直线插值，适合匀速段和机械运动。",
+      "steps": [
+        "在 Graph Editor 选择关键帧。",
+        "将切线类型设为 Linear，播放检查转折。"
+      ],
+      "tips": [
+        "关键帧处速度可能突然变化；需要柔和起停时使用其他切线并手动调整。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/keyTangent.html"
+    },
+    {
+      "id": "stepped_tangent",
+      "title": "阶梯切线",
+      "category": "动画",
+      "aliases": [
+        "Stepped Tangents",
+        "Tangents Stepped",
+        "SetTangentsToStepped",
+        "阶梯切线"
+      ],
+      "summary": "保持前一个关键帧的值，直到下一个关键帧瞬间切换，常用于动画 Blocking。",
+      "steps": [
+        "在 Graph Editor 选择关键帧。",
+        "将输出切线设为 Stepped，先检查关键姿态与节奏。"
+      ],
+      "tips": [
+        "动作会跳变，这是预期效果；进入细修阶段后再按需要改插值。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/keyTangent.html"
+    },
+    {
+      "id": "motion_trail",
+      "title": "运动轨迹",
+      "category": "动画",
+      "aliases": [
+        "Create Editable Motion Trail",
+        "CreateMotionTrail",
+        "snapshot",
+        "运动轨迹"
+      ],
+      "summary": "在视图中显示对象随时间移动的路径，帮助检查弧线、间距和轨迹突变。",
+      "steps": [
+        "选择有位移动画的对象。",
+        "创建 Motion Trail，并设置需要查看的帧范围。"
+      ],
+      "tips": [
+        "轨迹通常关注位置，不能完整表达旋转姿态。",
+        "轨迹过多会遮挡视图，可按需要隐藏或删除。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/snapshot.html"
+    },
+    {
+      "id": "animation_layers",
+      "title": "动画层",
+      "category": "动画",
+      "aliases": [
+        "Animation Layers",
+        "AnimLayerEditor",
+        "animLayer",
+        "动画层"
+      ],
+      "summary": "把动画修改分层管理，便于叠加修正、调整权重和比较版本。",
+      "steps": [
+        "选择需要加入层的对象或属性。",
+        "创建动画层，确认当前活动层后再设关键帧。"
+      ],
+      "tips": [
+        "Additive 与 Override 的结果不同。",
+        "发现关键帧不生效时检查活动层、权重、Mute 与 Solo。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/animLayer.html"
+    },
+    {
+      "id": "joint_tool",
+      "title": "创建关节",
+      "category": "绑定与变形",
+      "aliases": [
+        "Joint Tool",
+        "Skeleton Joint Tool",
+        "创建关节",
+        "关节工具"
+      ],
+      "summary": "建立骨架关节链，为蒙皮和角色控制提供结构。",
+      "steps": [
+        "在合适的正交视图启用 Joint Tool。",
+        "按顺序单击建立关节，完成后确认层级。"
+      ],
+      "tips": [
+        "绑定前检查关节朝向与命名。",
+        "不要只根据关节外观判断局部轴方向。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/joint.html"
+    },
+    {
+      "id": "orient_joint",
+      "title": "定向关节",
+      "category": "绑定与变形",
+      "aliases": [
+        "Orient Joint",
+        "定向关节"
+      ],
+      "summary": "设置关节的局部轴方向，让骨架旋转与后续控制更加一致。",
+      "steps": [
+        "在蒙皮与动画前选择需要处理的关节。",
+        "打开 Orient Joint 选项，设置主轴与次轴后检查局部轴。"
+      ],
+      "tips": [
+        "已有蒙皮、约束或动画时不要随意重定向，会改变变换解释方式。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/joint.html"
+    },
+    {
+      "id": "ik_handle",
+      "title": "IK 手柄",
+      "category": "绑定与变形",
+      "aliases": [
+        "IK Handle Tool",
+        "ikHandle",
+        "IK 手柄工具"
+      ],
+      "summary": "通过控制末端来驱动关节链，适合手脚落点和机械臂控制。",
+      "steps": [
+        "启用 IK Handle Tool，依次选择起始关节和结束关节。",
+        "移动 IK 手柄检查整条链的解算。"
+      ],
+      "tips": [
+        "不同求解器支持的行为不同。",
+        "关节链需要合理初始弯曲，旋转平面链通常还需极向量控制。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/ikHandle.html"
+    },
+    {
+      "id": "bind_skin",
+      "title": "绑定蒙皮",
+      "category": "绑定与变形",
+      "aliases": [
+        "Bind Skin",
+        "Smooth Bind",
+        "SmoothBindSkin",
+        "skinCluster",
+        "绑定蒙皮",
+        "平滑绑定"
+      ],
+      "summary": "把网格顶点关联到骨架，让关节通过权重驱动表面变形。",
+      "steps": [
+        "选择模型和需要参与影响的骨架。",
+        "打开 Bind Skin 选项，设置绑定方法与最大影响数后执行。"
+      ],
+      "tips": [
+        "绑定前先检查网格、骨架和变换。",
+        "自动权重只是起点，肩肘膝等位置通常需要继续调整。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/skinCluster.html"
+    },
+    {
+      "id": "paint_skin_weights",
+      "title": "绘制蒙皮权重",
+      "category": "绑定与变形",
+      "aliases": [
+        "Paint Skin Weights Tool",
+        "ArtPaintSkinWeightsTool",
+        "绘制蒙皮权重工具"
+      ],
+      "summary": "调整各关节对顶点的影响比例，用于修正角色关节弯曲的形状。",
+      "steps": [
+        "选择已绑定网格并打开工具。",
+        "选择影响关节，用较小强度逐步绘制并测试姿态。"
+      ],
+      "tips": [
+        "Replace、Add、Scale、Smooth 操作含义不同。",
+        "留意权重归一化与锁定影响，避免修改一个关节时意外重分配其他权重。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/artAttrSkinPaintCtx.html"
+    },
+    {
+      "id": "mirror_skin_weights",
+      "title": "镜像蒙皮权重",
+      "category": "绑定与变形",
+      "aliases": [
+        "Mirror Skin Weights",
+        "镜像蒙皮权重"
+      ],
+      "summary": "把一侧的蒙皮权重复制到另一侧，减少对称角色的重复调整。",
+      "steps": [
+        "先完成一侧权重。",
+        "设置镜像平面、方向和影响关联方式，执行后测试两侧变形。"
+      ],
+      "tips": [
+        "左右关节的关联必须正确；不对称姿势或模型会影响表面匹配。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/copySkinWeights.html"
+    },
+    {
+      "id": "copy_skin_weights",
+      "title": "复制蒙皮权重",
+      "category": "绑定与变形",
+      "aliases": [
+        "Copy Skin Weights",
+        "复制蒙皮权重"
+      ],
+      "summary": "在已绑定网格之间传递权重，适合替换模型和服装初始化。",
+      "steps": [
+        "先选源网格，再选目标网格。",
+        "设置表面和影响关联方式，复制后检查关键姿态。"
+      ],
+      "tips": [
+        "拓扑或距离差异可能导致错误匹配。",
+        "复制后仍需检查手指、嘴唇和薄片等接近区域。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/copySkinWeights.html"
+    },
+    {
+      "id": "parent_constraint",
+      "title": "父约束",
+      "category": "绑定与变形",
+      "aliases": [
+        "Parent Constraint",
+        "父约束"
+      ],
+      "summary": "让对象跟随目标的位置和旋转，常用于控制器与对象之间的驱动。",
+      "steps": [
+        "先选驱动目标，最后选被约束对象。",
+        "设置 Maintain Offset 后创建 Parent Constraint。"
+      ],
+      "tips": [
+        "父约束通常不包含缩放跟随；需要时另设 Scale Constraint。",
+        "选择顺序与维护偏移决定初始结果。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/parentConstraint.html"
+    },
+    {
+      "id": "point_constraint",
+      "title": "点约束",
+      "category": "绑定与变形",
+      "aliases": [
+        "Point Constraint",
+        "点约束"
+      ],
+      "summary": "让对象的位置跟随一个或多个目标，不直接驱动旋转。",
+      "steps": [
+        "先选目标，最后选被约束对象。",
+        "按需要设置 Maintain Offset 并创建约束。"
+      ],
+      "tips": [
+        "多个目标可以用权重混合位置。",
+        "对象自身的锁定通道和其他驱动可能阻止预期结果。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/pointConstraint.html"
+    },
+    {
+      "id": "orient_constraint",
+      "title": "方向约束",
+      "category": "绑定与变形",
+      "aliases": [
+        "Orient Constraint",
+        "方向约束"
+      ],
+      "summary": "让对象的旋转跟随目标，适合分离控制位置和朝向。",
+      "steps": [
+        "先选驱动目标，再选被约束对象。",
+        "设置是否保留偏移，创建后测试旋转。"
+      ],
+      "tips": [
+        "多个旋转目标的混合与旋转顺序相关，需检查大角度转动。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/orientConstraint.html"
+    },
+    {
+      "id": "blend_shape",
+      "title": "混合变形",
+      "category": "绑定与变形",
+      "aliases": [
+        "Blend Shape",
+        "混合变形",
+        "融合变形"
+      ],
+      "summary": "用目标形状驱动基础网格的顶点偏移，常用于表情和纠正形。",
+      "steps": [
+        "准备拓扑对应的目标与基础网格。",
+        "创建 Blend Shape，调节目标权重检查变化。"
+      ],
+      "tips": [
+        "传统同拓扑工作流要求顶点顺序对应。",
+        "变形器顺序会影响与蒙皮叠加的结果。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/blendShape.html"
+    },
+    {
+      "id": "lattice",
+      "title": "晶格变形",
+      "category": "绑定与变形",
+      "aliases": [
+        "Lattice",
+        "Create Lattice",
+        "晶格",
+        "晶格变形"
+      ],
+      "summary": "用较低密度的控制笼整体扭动高密度模型，适合调整比例和大形。",
+      "steps": [
+        "选择网格后创建 Lattice。",
+        "进入晶格点模式，移动控制点调整形状。"
+      ],
+      "tips": [
+        "晶格范围和分段影响控制效果。",
+        "不要在未确认前删除变形历史，否则可能破坏后续调整空间。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/lattice.html"
+    },
+    {
+      "id": "hypershade",
+      "title": "材质编辑器",
+      "category": "材质与渲染",
+      "aliases": [
+        "Hypershade",
+        "HypershadeWindow",
+        "材质编辑器",
+        "超级材质编辑器"
+      ],
+      "summary": "创建、连接和管理材质及纹理节点，查看材质网络。",
+      "steps": [
+        "打开 Hypershade，创建适合当前渲染器的材质。",
+        "把材质分配给对象，再连接需要的贴图。"
+      ],
+      "tips": [
+        "同名材质和重复节点容易混淆，及时命名。",
+        "材质节点存在并不代表已经分配到目标模型。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/hyperShade.html"
+    },
+    {
+      "id": "assign_material",
+      "title": "指定新材质",
+      "category": "材质与渲染",
+      "aliases": [
+        "Assign New Material",
+        "指定新材质",
+        "指定新的材质"
+      ],
+      "summary": "为所选对象或面创建并分配材质，控制表面的颜色和反射等属性。",
+      "steps": [
+        "选择对象或指定面。",
+        "执行 Assign New Material，选择所用渲染器支持的材质类型。"
+      ],
+      "tips": [
+        "面级分配只影响所选面。",
+        "目标渲染器不支持的材质可能渲染错误，导出时也需要检查转换。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/hyperShade.html"
+    },
+    {
+      "id": "render_settings",
+      "title": "渲染设置",
+      "category": "材质与渲染",
+      "aliases": [
+        "Render Settings",
+        "RenderGlobalsWindow",
+        "unifiedRenderGlobalsWindow",
+        "渲染设置"
+      ],
+      "summary": "设置渲染器、输出路径、图像格式、帧范围和分辨率。",
+      "steps": [
+        "先选择目标渲染器。",
+        "检查输出目录、摄像机、尺寸和帧范围，再运行渲染。"
+      ],
+      "tips": [
+        "单帧与动画序列的命名设置不同。",
+        "测试时先用较小尺寸与较低采样，避免直接长时间渲染。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/renderSettings.html"
+    },
+    {
+      "id": "render_view",
+      "title": "渲染视图",
+      "category": "材质与渲染",
+      "aliases": [
+        "Render View",
+        "RenderViewWindow",
+        "renderWindowEditor",
+        "渲染视图"
+      ],
+      "summary": "显示渲染结果并用于比较局部调整，不同渲染器也可能提供自己的渲染窗口。",
+      "steps": [
+        "选择正确摄像机并执行当前帧渲染。",
+        "在渲染窗口检查曝光、材质和阴影。"
+      ],
+      "tips": [
+        "视口外观和最终渲染可能不同。",
+        "需要交付图片时确认文件确实已输出或另存。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/renderWindowEditor.html"
+    },
+    {
+      "id": "area_light",
+      "title": "区域光",
+      "category": "材质与渲染",
+      "aliases": [
+        "Area Light",
+        "CreateAreaLight",
+        "区域光"
+      ],
+      "summary": "用具有面积的发光面照明，可形成柔和阴影和可控的高光形状。",
+      "steps": [
+        "创建区域光并朝向主体。",
+        "调整位置、尺寸和强度，再测试渲染。"
+      ],
+      "tips": [
+        "尺寸通常影响阴影软硬；具体强度与曝光行为依渲染器而异。",
+        "不要同时无目的地大幅提高多个曝光参数。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/areaLight.html"
+    },
+    {
+      "id": "directional_light",
+      "title": "平行光",
+      "category": "材质与渲染",
+      "aliases": [
+        "Directional Light",
+        "CreateDirectionalLight",
+        "平行光",
+        "方向光"
+      ],
+      "summary": "提供方向一致的照明，常用于近似远处太阳光。",
+      "steps": [
+        "创建 Directional Light。",
+        "旋转灯光改变照射方向，再调整强度。"
+      ],
+      "tips": [
+        "位置通常不影响照射方向；旋转才是主要控制。",
+        "阴影软硬与渲染器支持的参数有关。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/directionalLight.html"
+    },
+    {
+      "id": "point_light",
+      "title": "点光源",
+      "category": "材质与渲染",
+      "aliases": [
+        "Point Light",
+        "CreatePointLight",
+        "点光源"
+      ],
+      "summary": "从一点向周围方向发光，适合灯泡类局部光源的基础照明。",
+      "steps": [
+        "创建 Point Light 并放在光源位置。",
+        "设置强度、衰减和阴影，检查附近表面的亮度。"
+      ],
+      "tips": [
+        "贴得太近可能形成过曝或不自然亮斑。",
+        "需要可见灯具外形时仍需单独制作模型或发光表面。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/pointLight.html"
+    },
+    {
+      "id": "camera_create",
+      "title": "创建摄像机",
+      "category": "材质与渲染",
+      "aliases": [
+        "Create Camera",
+        "创建摄像机"
+      ],
+      "summary": "建立可独立控制和设动画的拍摄视角，用于构图和最终渲染。",
+      "steps": [
+        "创建摄像机并通过面板切换到它的视图。",
+        "调整位置和焦距，确认渲染设置使用正确摄像机。"
+      ],
+      "tips": [
+        "焦距会改变透视感；单纯拉远摄像机与改变焦距效果不同。",
+        "构图确认后可锁定关键变换防止误操作。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/camera.html"
+    },
+    {
+      "id": "file_texture",
+      "title": "文件纹理",
+      "category": "材质与渲染",
+      "aliases": [
+        "File Texture",
+        "Create File Texture",
+        "fileTextureName",
+        "文件纹理"
+      ],
+      "summary": "从磁盘读取图片作为颜色、粗糙度、法线等材质输入。",
+      "steps": [
+        "创建 file 节点并选择图像。",
+        "连接到正确材质属性，再按贴图用途设置颜色空间。"
+      ],
+      "tips": [
+        "颜色贴图与数据贴图通常需要不同的颜色空间处理。",
+        "工程迁移时检查路径和 sourceimages 资源是否一起打包。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/shadingNode.html"
+    },
+    {
+      "id": "render_sequence",
+      "title": "渲染序列",
+      "category": "材质与渲染",
+      "aliases": [
+        "Render Sequence",
+        "渲染序列"
+      ],
+      "summary": "按设定帧范围输出连续渲染图像，用于动画合成和编码。",
+      "steps": [
+        "在 Render Settings 中设置输出路径、命名方式、帧范围和摄像机。",
+        "先测试少量帧，确认文件后再渲染完整序列。"
+      ],
+      "tips": [
+        "渲染序列可能耗时较长并占用大量磁盘。",
+        "它与 Playblast 的画质、速度和输出用途不同。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/render.html"
+    },
+    {
+      "id": "outliner",
+      "title": "大纲视图",
+      "category": "界面与文件",
+      "aliases": [
+        "Outliner",
+        "OutlinerWindow",
+        "outlinerPanel",
+        "大纲视图",
+        "大纲"
+      ],
+      "summary": "以树状层级查看和管理场景节点，适合选择、重命名和整理父子关系。",
+      "steps": [
+        "打开 Outliner。",
+        "展开节点查看子项，选择对象后检查视图中的对应高亮。"
+      ],
+      "tips": [
+        "找不到对象时检查 Outliner 的显示过滤与搜索。",
+        "删除父节点可能连同子项删除，先展开确认。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/outlinerPanel.html"
+    },
+    {
+      "id": "attribute_editor",
+      "title": "属性编辑器",
+      "category": "界面与文件",
+      "aliases": [
+        "Attribute Editor",
+        "AttributeEditorWindow",
+        "属性编辑器"
+      ],
+      "summary": "查看对象、形状和历史节点的完整属性，用于详细调整参数。",
+      "steps": [
+        "选择对象后打开 Attribute Editor。",
+        "切换上方节点标签，确认当前正在编辑的节点。"
+      ],
+      "tips": [
+        "同一对象可能同时有变换、形状和多个历史节点。",
+        "数值被连接或锁定时可能无法直接修改。"
+      ],
+      "shortcut": "Ctrl+A（切换属性编辑器/通道栏）",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/showWindow.html"
+    },
+    {
+      "id": "channel_box",
+      "title": "通道栏与层编辑器",
+      "category": "界面与文件",
+      "aliases": [
+        "Channel Box / Layer Editor",
+        "Channel Box",
+        "通道栏",
+        "通道盒"
+      ],
+      "summary": "快速编辑位移、旋转、缩放和常用属性，并管理显示层等信息。",
+      "steps": [
+        "选择对象，在通道栏输入精确数值。",
+        "需要查看构造历史时展开 Inputs 列表。"
+      ],
+      "tips": [
+        "颜色提示可能代表关键帧、连接或锁定状态。",
+        "批量输入前确认选择了哪些对象与通道。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/channelBox.html"
+    },
+    {
+      "id": "tool_settings",
+      "title": "工具设置",
+      "category": "界面与文件",
+      "aliases": [
+        "Tool Settings",
+        "ToolSettingsWindow",
+        "toolPropertyWindow",
+        "工具设置"
+      ],
+      "summary": "调整当前工具的坐标系、吸附、选择方式和其他行为。",
+      "steps": [
+        "双击左侧工具图标，或打开 Tool Settings。",
+        "修改参数后在简单对象上确认效果。"
+      ],
+      "tips": [
+        "工具异常时可先检查这里，必要时重置该工具。",
+        "重置会清除当前工具的个性化选项。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/toolPropertyWindow.html"
+    },
+    {
+      "id": "script_editor",
+      "title": "脚本编辑器",
+      "category": "界面与文件",
+      "aliases": [
+        "Script Editor",
+        "ScriptEditorWindow",
+        "脚本编辑器"
+      ],
+      "summary": "查看命令输出并运行 MEL 或 Python，常用于安装工具和排查错误。",
+      "steps": [
+        "打开 Script Editor。",
+        "确认当前标签的语言与代码一致，再执行需要的内容。"
+      ],
+      "tips": [
+        "MEL 和 Python 语法不能混用。",
+        "脚本拥有修改场景和访问文件的能力，只运行了解来源和用途的代码。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/scriptEditorInfo.html"
+    },
+    {
+      "id": "node_editor",
+      "title": "节点编辑器",
+      "category": "界面与文件",
+      "aliases": [
+        "Node Editor",
+        "NodeEditorWindow",
+        "节点编辑器"
+      ],
+      "summary": "以图形方式查看节点与属性连接，帮助理解材质、约束和其他依赖关系。",
+      "steps": [
+        "选择对象并打开 Node Editor。",
+        "添加所选节点，按需要显示输入或输出连接。"
+      ],
+      "tips": [
+        "断开连接可能使驱动失效。",
+        "不要只凭节点位置判断计算顺序，应查看连接和节点类型。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/nodeEditor.html"
+    },
+    {
+      "id": "frame_selected",
+      "title": "聚焦所选对象",
+      "category": "界面与文件",
+      "aliases": [
+        "Frame Selection",
+        "Frame Selected",
+        "fitPanel -selected",
+        "聚焦所选",
+        "框显所选"
+      ],
+      "summary": "移动当前视图，使所选对象或组件进入合适的观察范围。",
+      "steps": [
+        "选择需要查看的对象或组件。",
+        "将鼠标放在目标视图内并按 F。"
+      ],
+      "tips": [
+        "没有选择时行为可能不同。",
+        "模型尺度异常或包含远处孤立点时，框显范围可能很大。"
+      ],
+      "shortcut": "F",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/viewFit.html"
+    },
+    {
+      "id": "isolate_select",
+      "title": "隔离选择",
+      "category": "界面与文件",
+      "aliases": [
+        "Isolate Select",
+        "隔离选择"
+      ],
+      "summary": "在当前视图只显示指定对象或组件，方便处理复杂场景中的局部区域。",
+      "steps": [
+        "先选择需要独立查看的对象。",
+        "在视图菜单开启 Isolate Select；完成后关闭恢复显示。"
+      ],
+      "tips": [
+        "隔离是视图显示状态，不等于删除其他物体。",
+        "选中对象却看不到时检查是否仍处于隔离模式。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/isolateSelect.html"
+    },
+    {
+      "id": "display_layers",
+      "title": "显示层",
+      "category": "界面与文件",
+      "aliases": [
+        "Display Layers",
+        "Create Display Layer",
+        "显示层"
+      ],
+      "summary": "分组控制对象的可见性和可选状态，方便管理参考、高模与制作对象。",
+      "steps": [
+        "选择对象并创建显示层。",
+        "通过层的 V 开关显示，按需要设置普通、Template 或 Reference 状态。"
+      ],
+      "tips": [
+        "Reference 或 Template 层可能让对象无法正常选择。",
+        "显示层与渲染层、动画层作用不同。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/createDisplayLayer.html"
+    },
+    {
+      "id": "save_scene",
+      "title": "保存场景",
+      "category": "界面与文件",
+      "aliases": [
+        "Save Scene",
+        "保存场景"
+      ],
+      "summary": "把当前场景保存到 Maya 文件，保留对象、节点和动画等数据。",
+      "steps": [
+        "首次保存时选择工程下的 scenes 路径并命名。",
+        "重要阶段使用递增版本，保存后检查文件是否存在。"
+      ],
+      "tips": [
+        "场景文件并不一定嵌入外部贴图、缓存或引用资源。",
+        "交接时需要连同依赖文件一起整理。"
+      ],
+      "shortcut": "Ctrl+S",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/file.html"
+    },
+    {
+      "id": "set_project",
+      "title": "设置工程",
+      "category": "界面与文件",
+      "aliases": [
+        "Set Project",
+        "设置工程",
+        "设定项目"
+      ],
+      "summary": "指定当前项目根目录，让 scenes、sourceimages 和输出路径按工程结构解析。",
+      "steps": [
+        "执行 File > Set Project。",
+        "选择正确的工程根目录，再打开该工程的场景。"
+      ],
+      "tips": [
+        "设置工程不会自动搬运散落在其他位置的资源。",
+        "丢失贴图时还需检查文件路径。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/workspace.html"
+    },
+    {
+      "id": "export_selection",
+      "title": "导出所选对象",
+      "category": "界面与文件",
+      "aliases": [
+        "Export Selection",
+        "导出所选",
+        "导出选择"
+      ],
+      "summary": "将所选对象写入指定交换格式，用于其他软件、引擎或打印流程。",
+      "steps": [
+        "只选择需要导出的对象，检查单位、朝向与版本。",
+        "执行 Export Selection，选择格式并检查其导出选项。"
+      ],
+      "tips": [
+        "不同格式对材质、动画和实例的支持不同。",
+        "导出完成后在目标软件重新打开核对，不要只检查文件扩展名。"
+      ],
+      "shortcut": "",
+      "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/file.html"
+    }
+  ]
+}

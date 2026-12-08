@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.log
+dist/
+.maya-learning-guide-install.json
+scripts/maya_guide/data/user_knowledge.json

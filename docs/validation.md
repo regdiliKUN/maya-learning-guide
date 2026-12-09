@@ -1,3 +1,20 @@
+# 0.2.3 验证补充
+
+验证日期：2026-12-09。环境：VMware 虚拟机 Windows 10；Maya 2023 与 2026 自带 `mayapy`（不初始化 Maya，不需要授权）。
+
+| 项目 | 结果 |
+|---|---|
+| Maya 2023 / Python 3.9 / PySide2 | 89 项：88 通过、1 项跳过（match 语法需 Python 3.10+） |
+| Maya 2026 / PySide6 | 89 项通过 |
+| install.ps1 / uninstall.ps1（0.2.3 安装包，Windows PowerShell 5.1，`-MayaAppDir` 隔离目录） | 安装后 `modules/MayaLearningGuide/scripts/userSetup.py` 存在、模块文件 `scripts: scripts` 指向它；更新保留个人知识库；卸载后模块目录移除（userSetup.py 随之移除） |
+| Maya 启动流程（源码核对） | 2023/2026 的 `maya/app/startup/basic.py` 中 `executeUserSetup()` 遍历 `sys.path` 上**每一个** `userSetup.py` 并执行；任一文件抛异常会中止后续文件，所以插件的 userSetup.py 捕获全部异常。`maya.utils.executeDeferred` 由 Maya 初始化时注入（未初始化的 mayapy 中不存在，此时 Maya 也不会执行 userSetup） |
+
+新增回归：自动启动默认延迟执行且不弹面板、批处理与关闭选项时不启动、出错只打印不抛出、`set_autostart` 保存设置、面板开关。
+
+未覆盖：本版仍未在真实 Maya 图形界面运行（虚拟机内无 Autodesk 授权服务），自动启动和首次启动时 Maya 可能出现的 userSetup 安全询问未实际看到；Maya 2025 本版未复测。
+
+---
+
 # 0.2.2 验证补充
 
 验证日期：2026-12-08。环境：VMware 虚拟机 Windows 10，200% 界面缩放；Maya 2023 与 2026 自带 `mayapy`（不初始化 Maya，不需要授权）。

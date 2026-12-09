@@ -72,10 +72,10 @@ try {
         try { Get-Content -LiteralPath $PersonalEntries -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null }
         catch { Write-Warning '个人知识库已原样保留，但 JSON 需要修复。' }
     }
-    $InstallRecord = @{ project = $ProjectId; version = '0.2.2'; installedAt = [DateTime]::UtcNow.ToString('o'); source = $SourceRoot } | ConvertTo-Json
+    $InstallRecord = @{ project = $ProjectId; version = '0.2.3'; installedAt = [DateTime]::UtcNow.ToString('o'); source = $SourceRoot } | ConvertTo-Json
     [IO.File]::WriteAllText((Join-Path $StageRoot $MarkerName), $InstallRecord, [Text.UTF8Encoding]::new($false))
     $PortablePath = $InstallRoot.Replace('\', '/')
-    $ModuleText = "$ManagedHeader`n+ MayaLearningGuide 0.2.2 $PortablePath`nscripts: scripts`n"
+    $ModuleText = "$ManagedHeader`n+ MayaLearningGuide 0.2.3 $PortablePath`nscripts: scripts`n"
     [IO.File]::WriteAllText($TemporaryModule, $ModuleText, [Text.UTF8Encoding]::new($false))
     if ((Test-Path -LiteralPath $InstallRoot) -or (Test-Path -LiteralPath $ModuleFile)) {
         $BackupBase = Join-Path $MayaAppDir 'MayaLearningGuide-backups'
@@ -100,9 +100,9 @@ try {
     $InstalledNew = $true
     Move-Item -LiteralPath $TemporaryModule -Destination $ModuleFile
     Write-Host "已安装到：$InstallRoot"
-    Write-Host '重启 Maya，在脚本编辑器的 Python 页执行：'
-    Write-Host 'import maya_guide; maya_guide.start()'
-    Write-Host '不会修改 userSetup.py，也不会自动打开学习面板。'
+    Write-Host '重启 Maya 后悬浮说明自动开启（首次可能询问是否允许运行插件的 userSetup.py，选允许）。'
+    Write-Host '打开学习面板：在脚本编辑器的 Python 页执行 import maya_guide; maya_guide.start()'
+    Write-Host '不会修改你自己的 userSetup.py；面板里可关闭“启动 Maya 时自动开启”。'
 }
 catch {
     if ($InstalledNew -and (Test-Path -LiteralPath $InstallRoot) -and -not (Test-Path -LiteralPath $StageRoot)) {

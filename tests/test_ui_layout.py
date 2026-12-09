@@ -20,8 +20,13 @@ class ControllerFixture:
         self.kb = KnowledgeBase()
         self.automatic = True
         self.delay_ms = 700
+        self.autostart = True
         self.manual_shortcut = "Shift+Q"
         self.calls = []
+
+    def set_autostart(self, value):
+        self.calls.append(("autostart", value))
+        self.autostart = bool(value)
 
     def set_automatic(self, value):
         self.calls.append(("automatic", value))
@@ -159,6 +164,7 @@ class PanelBehaviorTests(unittest.TestCase):
         self.assertTrue(valid(self.panel))
         self.controller.automatic = False
         self.controller.delay_ms = 1200
+        self.controller.autostart = False
         self.controller.manual_shortcut = "Ctrl+Alt+Q"
         self.controller.calls.clear()
         self.panel.show()
@@ -166,9 +172,16 @@ class PanelBehaviorTests(unittest.TestCase):
         self.assertTrue(self.panel.isVisible())
         self.assertFalse(self.panel.auto.isChecked())
         self.assertEqual(self.panel.delay.value(), 1200)
+        self.assertFalse(self.panel.autostart.isChecked())
         self.assertEqual(self.panel.shortcut_edit.keySequence().toString(), "Ctrl+Alt+Q")
         self.assertIn("Ctrl+Alt+Q", self.panel.status.text())
         self.assertEqual(self.controller.calls, [])
+
+    def test_autostart_checkbox_writes_setting(self):
+        self.panel.autostart.setChecked(False)
+        self.assertEqual(self.controller.calls[-1], ("autostart", False))
+        self.panel.autostart.setChecked(True)
+        self.assertEqual(self.controller.calls[-1], ("autostart", True))
 
     def test_invalid_shortcut_restores_effective_value(self):
         self.panel.shortcut_edit.setKeySequence(QtGui.QKeySequence("Q"))

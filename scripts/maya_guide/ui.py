@@ -141,7 +141,12 @@ class GuidePanel(QtWidgets.QDialog):
         self.delay.setValue(controller.delay_ms)
         self.delay.valueChanged.connect(controller.set_delay)
         row.addWidget(self.delay, 0, 2)
-        row.setColumnStretch(3, 1)
+        self.autostart = QtWidgets.QCheckBox("启动 Maya 时自动开启")
+        self.autostart.setToolTip("下次打开 Maya 时自动开启悬浮说明（不弹出本面板）")
+        self.autostart.setChecked(controller.autostart)
+        self.autostart.toggled.connect(controller.set_autostart)
+        row.addWidget(self.autostart, 0, 3)
+        row.setColumnStretch(4, 1)
         row.addWidget(QtWidgets.QLabel("手动查看键"), 1, 0)
         self.shortcut_edit = QtWidgets.QKeySequenceEdit(QtGui.QKeySequence(controller.manual_shortcut))
         self.shortcut_edit.setMaximumWidth(130)
@@ -218,6 +223,7 @@ class GuidePanel(QtWidgets.QDialog):
         for widget, value, setter in (
                 (self.auto, self.controller.automatic, self.auto.setChecked),
                 (self.delay, self.controller.delay_ms, self.delay.setValue),
+                (self.autostart, self.controller.autostart, self.autostart.setChecked),
                 (self.shortcut_edit, QtGui.QKeySequence(self.controller.manual_shortcut),
                  self.shortcut_edit.setKeySequence)):
             blocked = widget.blockSignals(True)

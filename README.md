@@ -1,10 +1,11 @@
-# Maya 学习指南 · Maya Learning Guide 0.2.2
+# Maya 学习指南 · Maya Learning Guide 0.2.3
 
 鼠标停在 Maya 的按钮或菜单项上，查看看得懂的中文功能说明：它做什么、怎么用、要注意什么。延续 [ZBrush 学习指南](https://github.com/regdiliKUN/zbrush-learning-guide) 的使用思路，使用 Maya 自带的 Python 和 Qt，不需要额外安装 Python、AI 模型或联网服务。
 
 ## 功能
 
 - **自动悬浮说明**：启动后，鼠标停在可识别的按钮或菜单项上即可查看说明。
+- **随 Maya 自动开启**：安装后每次打开 Maya，悬浮说明自动生效，不用再手动执行启动代码；不想要时在面板取消“启动 Maya 时自动开启”。
 - **手动查看**：鼠标指向按钮后按 **Shift+Q**。插件在文本输入时避让，不改写 Maya 的热键表。
 - **122 条中文功能说明**：覆盖 8 类常用功能，按关键词搜索，说明包括用途、操作步骤、注意事项、常用快捷键与官方文档链接。
 - **中英文识别**：结合按钮标签、提示和内部标识匹配知识库。无法匹配的控件不会被编造为已收录功能。
@@ -30,7 +31,7 @@ import maya_guide
 maya_guide.start()
 ```
 
-启动后点学习面板右下角的 **添加到工具架**，当前工具架会多一个「学习」按钮，以后点它启动。拖放安装会自动添加这个按钮。
+之后每次打开 Maya，悬浮说明会自动开启（不弹出面板）。需要搜索或改设置时，点学习面板右下角的 **添加到工具架**，当前工具架会多一个「学习」按钮，以后点它打开面板。拖放安装会自动添加这个按钮。
 
 安装器优先使用显式的 `-MayaAppDir`，其次使用环境变量 `MAYA_APP_DIR`，均未设置时使用 Windows“文档”中的 `maya/modules`。拖放安装直接读取当前 Maya 的实际用户目录。也可在 PowerShell 指定：
 
@@ -38,7 +39,14 @@ maya_guide.start()
 & .\install.ps1 -MayaAppDir 'D:\My Maya Settings'
 ```
 
-安装不会修改 `userSetup.py`，也不会设置开机运行。重启 Maya 后点工具架上的「学习」按钮，或执行启动代码。
+自动开启靠插件目录自带的 `scripts/userSetup.py`：Maya 启动时会执行脚本路径上所有的 `userSetup.py`，所以安装器**不会修改你自己的 `userSetup.py`**，卸载插件后这个文件随之移除。它只在图形界面启动时生效（批处理、渲染和 `mayapy` 中不启动），出错也不会影响 Maya 和其他启动脚本。
+
+部分 Maya 版本开启了 userSetup 安全检查，首次启动时可能询问是否允许运行这个新的 `userSetup.py`，选择允许即可；拒绝则需要像以前一样点工具架按钮或执行启动代码。关闭自动开启：
+
+```python
+import maya_guide
+maya_guide.set_autostart(False)   # 改回 True 重新开启
+```
 
 ## 使用
 

@@ -5,7 +5,7 @@ from .capture import capture_at, _action_at, _control_ancestor
 from .knowledge import KnowledgeBase, render_entry, render_fallback
 from .ui import GuidePanel, GuidePopup
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 _controller = None
 
 
@@ -57,6 +57,7 @@ class GuideController(QtCore.QObject):
         self.kb = KnowledgeBase(knowledge_directory)
         self.automatic = bool(_option("automatic", 1))
         self.delay_ms = _delay(_option("delay", 700))
+        self.autostart = bool(_option("autostart", 1))
         self.manual_shortcut = "Shift+Q"
         self.sequence = None
         try:
@@ -137,6 +138,13 @@ class GuideController(QtCore.QObject):
         self._shown = False
         self._still_since = time.monotonic()
         self._update_timer()
+        if valid(getattr(self, "panel", None)):
+            self.panel.sync_settings()
+
+    def set_autostart(self, enabled):
+        """Whether the module's userSetup.py starts the guide with Maya."""
+        self.autostart = bool(enabled)
+        _save_option("autostart", self.autostart)
         if valid(getattr(self, "panel", None)):
             self.panel.sync_settings()
 
@@ -379,6 +387,14 @@ def add_shelf_button():
     except RuntimeError:
         pass  # Maya still saves shelves on exit
     return button, True
+
+
+def set_autostart(enabled):
+    """Turn automatic start with Maya on or off (saved in Maya preferences)."""
+    if _controller is not None and valid(_controller) and _controller._running:
+        _controller.set_autostart(enabled)
+    else:
+        _save_option("autostart", bool(enabled))
 
 
 def set_manual_shortcut(sequence):

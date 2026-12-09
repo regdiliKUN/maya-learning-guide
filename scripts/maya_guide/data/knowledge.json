@@ -617,7 +617,10 @@
         "BevelPolygon",
         "polyBevel3",
         "performPolyBevel",
-        "倒角"
+        "倒角",
+        "performBevelOrChamfer",
+        "polyBevel",
+        "倒角组件"
       ],
       "summary": "把尖锐边切成一条或多条过渡面，让模型边缘更真实，也便于形成高光。",
       "steps": [
@@ -1206,7 +1209,11 @@
       "aliases": [
         "Boolean Difference",
         "Booleans Difference",
-        "布尔差集"
+        "布尔差集",
+        "PolygonBooleanDifference",
+        "polyBooleansDifference",
+        "差集(A - B)",
+        "差集"
       ],
       "summary": "用一个物体从另一个物体中切掉体积，适合开槽和打孔。",
       "steps": [
@@ -1338,7 +1345,9 @@
         "Cylindrical",
         "Cylindrical Mapping",
         "CylindricalProjection",
-        "圆柱映射"
+        "圆柱映射",
+        "圆柱形映射",
+        "polyCylProjLarge"
       ],
       "summary": "按圆柱形投射 UV，适合瓶身、管状侧面和柱体。",
       "steps": [
@@ -1741,7 +1750,9 @@
         "PlayButton",
         "play",
         "播放动画",
-        "向前播放"
+        "向前播放",
+        "playButtonForward",
+        "timeplay"
       ],
       "summary": "在播放范围内预览动画，检查节奏和整体动作。",
       "steps": [
@@ -2375,7 +2386,8 @@
       "aliases": [
         "Attribute Editor",
         "AttributeEditorWindow",
-        "属性编辑器"
+        "属性编辑器",
+        "attributeEditorButton"
       ],
       "summary": "查看对象、形状和历史节点的完整属性，用于详细调整参数。",
       "steps": [
@@ -2397,7 +2409,8 @@
         "Channel Box / Layer Editor",
         "Channel Box",
         "通道栏",
-        "通道盒"
+        "通道盒",
+        "channelLayerBoxButton"
       ],
       "summary": "快速编辑位移、旋转、缩放和常用属性，并管理显示层等信息。",
       "steps": [
@@ -2600,6 +2613,1301 @@
       ],
       "shortcut": "",
       "docs": "https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/CommandsPython/file.html"
+    },
+    {
+      "id": "vp_wireframe",
+      "title": "线框显示",
+      "category": "视图与显示",
+      "aliases": [
+        "WireframeBtn",
+        "WireFrame",
+        "线框"
+      ],
+      "summary": "只用线条显示模型，能看清布线和背后的结构。",
+      "steps": [
+        "点视图上方的线框图标，或在视图中按 4。",
+        "按 5 回到着色显示。"
+      ],
+      "tips": [
+        "只影响当前视图的显示，不改模型。"
+      ],
+      "shortcut": "4",
+      "docs": ""
+    },
+    {
+      "id": "vp_shaded",
+      "title": "平滑着色显示",
+      "category": "视图与显示",
+      "aliases": [
+        "ShadedBtn",
+        "Shaded",
+        "对所有项目进行平滑着色处理"
+      ],
+      "summary": "用实体表面显示模型，是最常用的工作显示方式。",
+      "steps": [
+        "点视图上方的着色图标，或在视图中按 5。"
+      ],
+      "tips": [
+        "看不清布线时可再打开“着色对象上的线框”。"
+      ],
+      "shortcut": "5",
+      "docs": ""
+    },
+    {
+      "id": "vp_wire_on_shaded",
+      "title": "着色对象上的线框",
+      "category": "视图与显示",
+      "aliases": [
+        "WireframeOnShadedBtn",
+        "WireFrameOnShaded"
+      ],
+      "summary": "在着色表面上叠加显示线框，同时看到形体和布线。",
+      "steps": [
+        "在着色显示下，点视图上方的“着色对象上的线框”图标切换。"
+      ],
+      "tips": [
+        "高面数场景下开启会让视图变慢。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_textured",
+      "title": "纹理显示",
+      "category": "视图与显示",
+      "aliases": [
+        "TexturedBtn",
+        "Textured",
+        "带纹理"
+      ],
+      "summary": "在视图里显示材质上的贴图。",
+      "steps": [
+        "点视图上方的纹理图标，或在视图中按 6。"
+      ],
+      "tips": [
+        "贴图路径丢失时会显示为默认颜色，检查文件纹理的路径。"
+      ],
+      "shortcut": "6",
+      "docs": ""
+    },
+    {
+      "id": "vp_use_all_lights",
+      "title": "使用所有灯光",
+      "category": "视图与显示",
+      "aliases": [
+        "LightBtn",
+        "使用所有灯光"
+      ],
+      "summary": "用场景里的灯光照明视图，而不是默认灯光，用来预览打光效果。",
+      "steps": [
+        "点视图上方的灯泡图标，或在视图中按 7。"
+      ],
+      "tips": [
+        "场景里没有灯光时开启后画面会变黑。"
+      ],
+      "shortcut": "7",
+      "docs": ""
+    },
+    {
+      "id": "vp_shadows",
+      "title": "视图阴影",
+      "category": "视图与显示",
+      "aliases": [
+        "ShadowsBtn",
+        "Shadows",
+        "阴影"
+      ],
+      "summary": "在视图中显示灯光投射的阴影。",
+      "steps": [
+        "先开启“使用所有灯光”，再点阴影图标。"
+      ],
+      "tips": [
+        "只是视图预览，最终渲染阴影在灯光属性里设置。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_default_material",
+      "title": "使用默认材质",
+      "category": "视图与显示",
+      "aliases": [
+        "UseDefaultMaterialBtn",
+        "UseDefaultMaterial",
+        "使用默认材质"
+      ],
+      "summary": "临时把所有物体都显示成灰色默认材质，方便只看形体。",
+      "steps": [
+        "点视图上方的“使用默认材质”图标切换。"
+      ],
+      "tips": [
+        "不会修改物体的真实材质。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_xray",
+      "title": "X 射线显示",
+      "category": "视图与显示",
+      "aliases": [
+        "XRayBtn",
+        "XRay",
+        "X 射线显示"
+      ],
+      "summary": "让物体半透明，能看到被挡住的部分。",
+      "steps": [
+        "点视图上方的 X 射线图标，或在“着色”菜单中切换。"
+      ],
+      "tips": [
+        "适合检查穿插、对齐内部结构。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_xray_components",
+      "title": "X 射线显示活动组件",
+      "category": "视图与显示",
+      "aliases": [
+        "XRayActiveComponentsBtn",
+        "XRayActiveComponents"
+      ],
+      "summary": "在表面上透出显示当前正在编辑的点、边、面。",
+      "steps": [
+        "组件模式下点该图标切换。"
+      ],
+      "tips": [
+        "只对当前选中的网格的组件生效。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_xray_joints",
+      "title": "X 射线显示关节",
+      "category": "视图与显示",
+      "aliases": [
+        "XRayJointsBtn",
+        "XRayJoints"
+      ],
+      "summary": "让骨骼关节始终显示在模型前面，方便绑定时选择。",
+      "steps": [
+        "点视图上方的关节 X 射线图标切换。"
+      ],
+      "tips": [
+        "只影响显示，不改骨骼。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_grid",
+      "title": "显示栅格",
+      "category": "视图与显示",
+      "aliases": [
+        "GridBtn",
+        "Grid",
+        "栅格"
+      ],
+      "summary": "显示或隐藏视图中的地面栅格。",
+      "steps": [
+        "点视图上方的栅格图标切换。",
+        "栅格大小在“显示 > 栅格”选项中调整。"
+      ],
+      "tips": [
+        "隐藏栅格不影响“捕捉到栅格”。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_resolution_gate",
+      "title": "分辨率门与胶片门",
+      "category": "视图与显示",
+      "aliases": [
+        "ResolutionGateBtn",
+        "ResolutionGate",
+        "分辨率门",
+        "FilmGateBtn",
+        "FilmGate",
+        "胶片门",
+        "GateMaskBtn",
+        "GateMask",
+        "门遮罩"
+      ],
+      "summary": "在摄影机视图中框出最终渲染的画面范围，方便构图。",
+      "steps": [
+        "切到要渲染的摄影机视图，点分辨率门图标。",
+        "门遮罩会把框外区域压暗。"
+      ],
+      "tips": [
+        "框的比例来自渲染设置里的图像尺寸。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_safe_areas",
+      "title": "安全框",
+      "category": "视图与显示",
+      "aliases": [
+        "SafeActionBtn",
+        "SafeAction",
+        "安全动作",
+        "SafeTitleBtn",
+        "SafeTitle",
+        "安全标题",
+        "FieldChartBtn",
+        "FieldChart",
+        "区域图"
+      ],
+      "summary": "在摄影机视图中显示电视安全区域，提醒重要内容不要太靠边。",
+      "steps": [
+        "在摄影机视图中点安全动作或安全标题图标。"
+      ],
+      "tips": [
+        "主要用于视频输出构图参考。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_ssao",
+      "title": "屏幕空间环境光遮挡",
+      "category": "视图与显示",
+      "aliases": [
+        "SSAOBtn",
+        "SSAO",
+        "屏幕空间环境光遮挡"
+      ],
+      "summary": "在视图中给缝隙和角落加上柔和的暗部，让形体更有立体感。",
+      "steps": [
+        "点视图上方的 SSAO 图标切换。"
+      ],
+      "tips": [
+        "只是视图效果，会降低视图速度。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_motion_blur",
+      "title": "视图运动模糊",
+      "category": "视图与显示",
+      "aliases": [
+        "MBBtn",
+        "MotionBlur"
+      ],
+      "summary": "在视图中预览运动模糊效果。",
+      "steps": [
+        "点视图上方的运动模糊图标，播放动画观察。"
+      ],
+      "tips": [
+        "与最终渲染的运动模糊设置无关。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_msaa",
+      "title": "多采样抗锯齿",
+      "category": "视图与显示",
+      "aliases": [
+        "MSAABtn",
+        "MultisampleAA",
+        "多采样抗锯齿"
+      ],
+      "summary": "让视图中的边缘更平滑，减少锯齿。",
+      "steps": [
+        "点视图上方的抗锯齿图标切换。"
+      ],
+      "tips": [
+        "显卡较弱时开启会变慢。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_depth_of_field",
+      "title": "视图景深",
+      "category": "视图与显示",
+      "aliases": [
+        "DOFBtn",
+        "DepthOfField"
+      ],
+      "summary": "在视图中预览摄影机的景深模糊。",
+      "steps": [
+        "先在摄影机属性里开启“景深”，再点视图上方的景深图标。"
+      ],
+      "tips": [
+        "对焦距离在摄影机属性中设置。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_camera_select",
+      "title": "选择摄影机",
+      "category": "视图与显示",
+      "aliases": [
+        "CameraBtn",
+        "选择摄影机"
+      ],
+      "summary": "选中当前视图正在使用的摄影机。",
+      "steps": [
+        "点视图上方的摄影机图标，摄影机被选中后可在通道盒里修改。"
+      ],
+      "tips": [
+        "想换视图用的摄影机，用“面板 > 透视”等菜单。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_camera_lock",
+      "title": "锁定摄影机",
+      "category": "视图与显示",
+      "aliases": [
+        "LockCameraBtn",
+        "CameraLock",
+        "锁定摄影机"
+      ],
+      "summary": "锁住当前视图的摄影机，防止不小心转动视角破坏构图。",
+      "steps": [
+        "点视图上方的锁形摄影机图标切换。"
+      ],
+      "tips": [
+        "锁定后旋转、平移视图都不会生效。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_camera_attributes",
+      "title": "摄影机属性",
+      "category": "视图与显示",
+      "aliases": [
+        "CameraAEBtn",
+        "CameraAE",
+        "摄影机属性"
+      ],
+      "summary": "在属性编辑器中打开当前视图摄影机的设置，例如焦距、裁剪平面。",
+      "steps": [
+        "点视图上方的摄影机属性图标。"
+      ],
+      "tips": [
+        "模型显示被切掉时，调整近/远裁剪平面。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_image_plane",
+      "title": "图像平面",
+      "category": "视图与显示",
+      "aliases": [
+        "ImageplaneBtn",
+        "ImagePlane",
+        "图像平面"
+      ],
+      "summary": "在摄影机视图后面放一张参考图，常用于照着三视图建模。",
+      "steps": [
+        "切到对应视图，点图像平面图标并选择图片。"
+      ],
+      "tips": [
+        "图片尺寸和位置在图像平面的属性里调整。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_pan_zoom",
+      "title": "二维平移/缩放",
+      "category": "视图与显示",
+      "aliases": [
+        "PanZoomBtn",
+        "PanZoom",
+        "二维平移/缩放"
+      ],
+      "summary": "只在画面上平移缩放，不移动摄影机，适合放大查看细节而不破坏构图。",
+      "steps": [
+        "点该图标开启后，按住 \\ 键用鼠标中键拖动平移、右键拖动缩放。"
+      ],
+      "tips": [
+        "关闭该图标即可回到原来的画面。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_bookmark",
+      "title": "摄影机书签",
+      "category": "视图与显示",
+      "aliases": [
+        "BookmarkBtn",
+        "Bookmark"
+      ],
+      "summary": "保存当前视角，以后一键回到这个角度。",
+      "steps": [
+        "调好视角后点书签图标创建书签。"
+      ],
+      "tips": [
+        "书签保存在场景文件中。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_layouts",
+      "title": "视图布局",
+      "category": "视图与显示",
+      "aliases": [
+        "singlePerspLayout",
+        "fourViewLayout",
+        "twoViewVerticalLayout",
+        "单个透视视图",
+        "四个视图",
+        "前视图/透视图"
+      ],
+      "summary": "切换单个视图、四视图或两视图的工作布局。",
+      "steps": [
+        "点左侧工具箱下方的布局按钮。",
+        "在视图中快速按空格可在单视图和四视图之间切换。"
+      ],
+      "tips": [
+        "四视图中可对照前、侧、顶视图对齐模型。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "vp_pause",
+      "title": "暂停视图刷新",
+      "category": "视图与显示",
+      "aliases": [
+        "vp2PauseButton",
+        "pause_S",
+        "ogs -pause"
+      ],
+      "summary": "暂停 Viewport 2.0 的显示更新，大场景操作时可减少卡顿。",
+      "steps": [
+        "点状态行的暂停图标，再点一次恢复。"
+      ],
+      "tips": [
+        "暂停期间视图不会显示修改结果，容易误以为没生效。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "play_backward",
+      "title": "向后播放",
+      "category": "动画",
+      "aliases": [
+        "playButtonBackward",
+        "timerev"
+      ],
+      "summary": "从当前帧向前倒着播放动画。",
+      "steps": [
+        "点时间轴右侧的向后播放按钮。",
+        "按 Esc 停止播放。"
+      ],
+      "tips": [
+        "播放速度在动画首选项里设置。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "step_frame",
+      "title": "前进 / 后退一帧",
+      "category": "动画",
+      "aliases": [
+        "playButtonStepForward",
+        "playButtonStepBackward",
+        "timestart",
+        "timeend",
+        "前进一帧",
+        "后退一帧"
+      ],
+      "summary": "把当前时间移动一帧，逐帧检查动作。",
+      "steps": [
+        "点时间轴右侧的单帧前进或后退按钮。",
+        "也可以按 Alt+. 前进、Alt+, 后退。"
+      ],
+      "tips": [
+        "逐帧检查时关掉缓存播放更直观。"
+      ],
+      "shortcut": "Alt+. / Alt+,",
+      "docs": ""
+    },
+    {
+      "id": "step_key",
+      "title": "跳到上/下一个关键帧",
+      "category": "动画",
+      "aliases": [
+        "NextKey",
+        "PreviousKey",
+        "timenext",
+        "timeprev",
+        "前进到下一关键帧",
+        "后退到前一关键帧"
+      ],
+      "summary": "直接跳到所选物体的下一个或上一个关键帧。",
+      "steps": [
+        "选中有动画的物体，点时间轴右侧的跳关键帧按钮，或按 . 和 ,。"
+      ],
+      "tips": [
+        "只看所选物体的关键帧。"
+      ],
+      "shortcut": ". / ,",
+      "docs": ""
+    },
+    {
+      "id": "jump_range",
+      "title": "跳到播放范围开头/末尾",
+      "category": "动画",
+      "aliases": [
+        "playButtonStart",
+        "playButtonEnd",
+        "timerew",
+        "timefwd",
+        "转至播放范围开头",
+        "转至播放范围末尾"
+      ],
+      "summary": "把当前时间移到播放范围的第一帧或最后一帧。",
+      "steps": [
+        "点时间轴右侧最外侧的两个按钮。",
+        "也可以按 Shift+Alt+V 回到开头。"
+      ],
+      "tips": [
+        "播放范围由时间轴下方的范围滑块决定。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "playback_looping",
+      "title": "播放循环模式",
+      "category": "动画",
+      "aliases": [
+        "setPlaybackLoopingButtonState",
+        "playbackLoopingContinuous",
+        "playbackLoopingOscillate",
+        "playbackLoopingOnce",
+        "连续循环"
+      ],
+      "summary": "决定动画播完后是重复、来回播放还是只播一次。",
+      "steps": [
+        "点时间轴右侧的循环按钮，在连续、往复、一次之间切换。"
+      ],
+      "tips": [
+        "只影响视图回放，不改动画。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "cached_playback",
+      "title": "缓存播放",
+      "category": "动画",
+      "aliases": [
+        "cachedPlayback",
+        "缓存播放切换"
+      ],
+      "summary": "把动画结果缓存起来，让视图回放更流畅。",
+      "steps": [
+        "点时间轴右侧的缓存播放图标开启；右键可清除缓存或改设置。"
+      ],
+      "tips": [
+        "修改动画后缓存会自动更新；遇到显示不对时先清除缓存。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "anim_prefs",
+      "title": "动画首选项",
+      "category": "动画",
+      "aliases": [
+        "animPrefsWndIcon",
+        "动画首选项"
+      ],
+      "summary": "设置帧率、播放速度、时间轴显示等动画相关选项。",
+      "steps": [
+        "点时间轴最右侧的动画首选项图标。"
+      ],
+      "tips": [
+        "帧率改了会影响已有关键帧的时间位置，先确认项目要求。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "time_bookmark",
+      "title": "时间滑块书签",
+      "category": "动画",
+      "aliases": [
+        "CreateTimeSliderBookmark",
+        "createBookmark",
+        "时间滑块书签菜单"
+      ],
+      "summary": "在时间轴上给一段帧范围做标记和命名，方便快速跳转。",
+      "steps": [
+        "在时间轴上拖选一段范围，点书签按钮创建。"
+      ],
+      "tips": [
+        "书签保存在场景中。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "new_scene",
+      "title": "新建场景",
+      "category": "界面与文件",
+      "aliases": [
+        "NewScene",
+        "newSceneButton",
+        "fileNew",
+        "创建新场景"
+      ],
+      "summary": "关闭当前场景，开始一个空场景。",
+      "steps": [
+        "点状态行的新建图标，或按 Ctrl+N。",
+        "当前场景有未保存修改时会询问是否保存。"
+      ],
+      "tips": [
+        "新场景沿用当前项目设置。"
+      ],
+      "shortcut": "Ctrl+N",
+      "docs": ""
+    },
+    {
+      "id": "open_scene",
+      "title": "打开场景",
+      "category": "界面与文件",
+      "aliases": [
+        "OpenScene",
+        "openSceneButton",
+        "fileOpen",
+        "打开场景"
+      ],
+      "summary": "打开一个已保存的 Maya 场景文件。",
+      "steps": [
+        "点状态行的打开图标，或按 Ctrl+O，选择 .ma 或 .mb 文件。"
+      ],
+      "tips": [
+        "贴图找不到时先设置正确的项目。"
+      ],
+      "shortcut": "Ctrl+O",
+      "docs": ""
+    },
+    {
+      "id": "undo_redo",
+      "title": "撤消与重做",
+      "category": "界面与文件",
+      "aliases": [
+        "Undo",
+        "Redo",
+        "undoButton",
+        "redoButton",
+        "undo_s",
+        "redo_s",
+        "撤消上次操作",
+        "重做上次撤消的操作"
+      ],
+      "summary": "撤回上一步操作，或恢复刚撤回的操作。",
+      "steps": [
+        "点状态行的撤消/重做图标，或按 Ctrl+Z 撤消、Shift+Z 重做。"
+      ],
+      "tips": [
+        "撤消步数在首选项里设置；删除历史后有些操作无法撤消。"
+      ],
+      "shortcut": "Ctrl+Z / Shift+Z",
+      "docs": ""
+    },
+    {
+      "id": "search_commands",
+      "title": "搜索命令",
+      "category": "界面与文件",
+      "aliases": [
+        "searchEngine",
+        "mayaSearchToolBoxIcon",
+        "搜索"
+      ],
+      "summary": "按名字搜索 Maya 的工具、命令或场景物体，找不到菜单位置时很有用。",
+      "steps": [
+        "点右上角的搜索图标，或按 Ctrl+F，输入关键词。"
+      ],
+      "tips": [
+        "中文界面可输入中文名称搜索。"
+      ],
+      "shortcut": "Ctrl+F",
+      "docs": ""
+    },
+    {
+      "id": "modeling_toolkit",
+      "title": "建模工具包",
+      "category": "多边形建模",
+      "aliases": [
+        "modelingToolkitButton",
+        "modelToolkit",
+        "开启/关闭建模工具包"
+      ],
+      "summary": "打开集中了选择、对称、常用建模工具的侧边面板。",
+      "steps": [
+        "点右上角的建模工具包图标开关。"
+      ],
+      "tips": [
+        "工具包里的工具和菜单里的是同一套命令。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "character_controls",
+      "title": "角色控制",
+      "category": "绑定与变形",
+      "aliases": [
+        "characterControlsButton",
+        "humanIK_CharCtrlDock"
+      ],
+      "summary": "打开 HumanIK 角色控制面板，用于角色骨骼定义和重定向。",
+      "steps": [
+        "点右上角的角色控制图标开关。"
+      ],
+      "tips": [
+        "需要先为骨骼完成 HumanIK 定义。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "snap_grid",
+      "title": "捕捉到栅格",
+      "category": "基础与选择",
+      "aliases": [
+        "snapGridButton",
+        "snapGrid",
+        "捕捉到栅格"
+      ],
+      "summary": "移动时让物体或点吸附到栅格交点上。",
+      "steps": [
+        "点状态行的栅格捕捉图标开启，或移动时按住 X。"
+      ],
+      "tips": [
+        "栅格间距在栅格选项中调整。"
+      ],
+      "shortcut": "X（按住）",
+      "docs": ""
+    },
+    {
+      "id": "snap_curve",
+      "title": "捕捉到曲线",
+      "category": "基础与选择",
+      "aliases": [
+        "snapCurveButton",
+        "snapCurve",
+        "捕捉到曲线"
+      ],
+      "summary": "移动时让物体或点吸附到曲线上。",
+      "steps": [
+        "点状态行的曲线捕捉图标开启，或移动时按住 C。"
+      ],
+      "tips": [
+        "常用于沿路径摆放物体。"
+      ],
+      "shortcut": "C（按住）",
+      "docs": ""
+    },
+    {
+      "id": "snap_point",
+      "title": "捕捉到点",
+      "category": "基础与选择",
+      "aliases": [
+        "snapPointButton",
+        "snapPoint",
+        "捕捉到点"
+      ],
+      "summary": "移动时让物体或点吸附到其他物体的顶点上。",
+      "steps": [
+        "点状态行的点捕捉图标开启，或移动时按住 V。"
+      ],
+      "tips": [
+        "配合按 D 或 Insert 移动轴心点，可精确对齐。"
+      ],
+      "shortcut": "V（按住）",
+      "docs": ""
+    },
+    {
+      "id": "snap_view_plane",
+      "title": "捕捉到视图平面",
+      "category": "基础与选择",
+      "aliases": [
+        "snapViewPlaneButton",
+        "snapPlane",
+        "捕捉到视图平面"
+      ],
+      "summary": "移动时让对象吸附到与当前视图平行的平面上。",
+      "steps": [
+        "点状态行的视图平面捕捉图标切换。"
+      ],
+      "tips": [
+        "较少用到，主要用于在正交视图中定位。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "snap_mesh_center",
+      "title": "捕捉到投影中心",
+      "category": "基础与选择",
+      "aliases": [
+        "meshCenterSnapButton",
+        "snapMeshCenter",
+        "捕捉到投影中心"
+      ],
+      "summary": "把物体或关节吸附到鼠标下网格的中心位置，常用于把骨骼放在手臂中间。",
+      "steps": [
+        "点状态行的投影中心捕捉图标开启，再移动对象。"
+      ],
+      "tips": [
+        "对封闭网格效果最好。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "make_live",
+      "title": "激活物体（贴面建模）",
+      "category": "多边形建模",
+      "aliases": [
+        "statusLineSetMakeLive",
+        "makeLiveButton",
+        "makeLiveIcon",
+        "激活选定对象"
+      ],
+      "summary": "把选中的模型设为“活动”表面，之后新建的点会贴在它表面上，常配合四边形绘制做重拓扑。",
+      "steps": [
+        "选中高模，点状态行的磁铁图标。",
+        "再点一次取消激活。"
+      ],
+      "tips": [
+        "激活后该物体不能直接编辑，记得用完取消。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "symmetry_setting",
+      "title": "对称设置",
+      "category": "多边形建模",
+      "aliases": [
+        "symModelingBtn",
+        "设置对称"
+      ],
+      "summary": "开启后对一侧的编辑会同步到另一侧。",
+      "steps": [
+        "点状态行的对称下拉，选择世界 X、对象 X 或拓扑对称。"
+      ],
+      "tips": [
+        "模型不在原点或不对称时，选对象对称或拓扑对称。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "select_mode_buttons",
+      "title": "按层级/对象/组件选择",
+      "category": "基础与选择",
+      "aliases": [
+        "selectBtnHierComb",
+        "selectBtnObject",
+        "selectBtnComponent",
+        "pickHierarchy",
+        "pickObjByType",
+        "pickCompByType",
+        "按层级和组合选择",
+        "按对象类型选择",
+        "按组件类型选择"
+      ],
+      "summary": "状态行上的三种选择模式：选整个层级、选物体、选点线面。",
+      "steps": [
+        "点状态行对应图标切换；F8 可在对象和组件模式之间切换。"
+      ],
+      "tips": [
+        "选不中东西时先检查当前是哪种模式。"
+      ],
+      "shortcut": "F8",
+      "docs": ""
+    },
+    {
+      "id": "render_frame",
+      "title": "渲染当前帧",
+      "category": "材质与渲染",
+      "aliases": [
+        "RenderIntoNewWindow",
+        "renderButton",
+        "rvRender"
+      ],
+      "summary": "用当前渲染器渲染当前视图的这一帧，并在渲染视图窗口中显示。",
+      "steps": [
+        "点状态行的场记板图标。",
+        "在渲染视图里可保存图片。"
+      ],
+      "tips": [
+        "渲染哪个摄影机、多大尺寸在渲染设置里决定。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "ipr_render",
+      "title": "IPR 交互式渲染",
+      "category": "材质与渲染",
+      "aliases": [
+        "IPRRenderIntoNewWindow",
+        "iprRenderButton",
+        "rvIprRender"
+      ],
+      "summary": "边调灯光材质边实时更新渲染结果。",
+      "steps": [
+        "点状态行的 IPR 图标开始，调整参数时画面会自动刷新。"
+      ],
+      "tips": [
+        "场景复杂时很占资源，调完记得停止。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "render_setup",
+      "title": "渲染设定（渲染层）",
+      "category": "材质与渲染",
+      "aliases": [
+        "RenderSetupWindow",
+        "renderSetupButton",
+        "render_setup"
+      ],
+      "summary": "创建渲染层、集合和覆盖，把一个场景分成多个渲染版本。",
+      "steps": [
+        "点状态行的渲染设定图标打开编辑器，新建层后把物体加入集合。"
+      ],
+      "tips": [
+        "覆盖只在该层生效，不会改原始设置。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "light_editor",
+      "title": "灯光编辑器",
+      "category": "材质与渲染",
+      "aliases": [
+        "lightEditorButton",
+        "light_manager",
+        "打开灯光编辑器"
+      ],
+      "summary": "在一个表格里集中查看和调整场景中所有灯光。",
+      "steps": [
+        "点状态行的灯光编辑器图标。"
+      ],
+      "tips": [
+        "可在这里快速开关单盏灯，做对比。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_cone",
+      "title": "多边形圆锥体",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonCone",
+        "polyCone",
+        "多边形圆锥体"
+      ],
+      "summary": "在场景中心创建一个圆锥体。",
+      "steps": [
+        "点工具架上的圆锥图标。",
+        "在通道盒的输入节点里调整半径、高度、细分数。"
+      ],
+      "tips": [
+        "需要尖顶平滑时适当增加轴向细分。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_torus",
+      "title": "多边形圆环",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonTorus",
+        "polyTorus",
+        "多边形圆环"
+      ],
+      "summary": "创建一个甜甜圈形状的圆环。",
+      "steps": [
+        "点工具架上的圆环图标，在通道盒里调整截面半径和细分。"
+      ],
+      "tips": [
+        "截面半径太大时内圈会自相交。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_disc",
+      "title": "多边形圆盘",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonDisc",
+        "polyDisc",
+        "多边形圆盘"
+      ],
+      "summary": "创建一个布线均匀的圆形平面。",
+      "steps": [
+        "点工具架上的圆盘图标，在通道盒里调整细分模式。"
+      ],
+      "tips": [
+        "比用圆柱删面得到的圆面布线更好。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_platonic",
+      "title": "柏拉图多面体",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonPlatonic",
+        "polyPlatonicSolid",
+        "柏拉图多面体"
+      ],
+      "summary": "创建正四面体、正八面体、正二十面体等规则多面体。",
+      "steps": [
+        "点工具架图标创建，右键图标可选其他基本体。"
+      ],
+      "tips": [
+        "正二十面体细分后可得到均匀的球。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_super_shape",
+      "title": "超形状",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonSuperEllipse",
+        "polySuperEllipse",
+        "超形状"
+      ],
+      "summary": "通过参数在立方体、球体之间变化，快速得到圆角方块等形状。",
+      "steps": [
+        "点工具架图标创建，在属性编辑器里调整形状参数。"
+      ],
+      "tips": [
+        "右键图标可选择超椭圆、球谐等类型。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "sweep_mesh",
+      "title": "扫描网格",
+      "category": "多边形建模",
+      "aliases": [
+        "CreateSweepMesh",
+        "shelf_sweepMeshFromCurve",
+        "扫描网格"
+      ],
+      "summary": "沿选中的曲线生成管子、绳子、带状等网格，之后还能继续改曲线。",
+      "steps": [
+        "先画一条曲线并选中，点工具架上的扫描网格图标。",
+        "在属性编辑器里调整截面形状和尺寸。"
+      ],
+      "tips": [
+        "改曲线形状网格会跟着更新；删除历史后就不再关联。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_type",
+      "title": "多边形文字",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonType",
+        "polyType",
+        "多边形类型"
+      ],
+      "summary": "创建可调整字体和厚度的三维文字。",
+      "steps": [
+        "点工具架上的 T 图标，在属性编辑器里输入文字、选择字体、调整挤出。"
+      ],
+      "tips": [
+        "中文字体需要选择系统里装的中文字体。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_svg",
+      "title": "SVG 转模型",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonSVG",
+        "polySVG",
+        "SVG"
+      ],
+      "summary": "把 SVG 矢量图形（例如标志）转换成三维模型。",
+      "steps": [
+        "点工具架上的 SVG 图标，导入 SVG 文件或粘贴剪贴板中的矢量图形。"
+      ],
+      "tips": [
+        "复杂图形可能需要清理布线。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "content_browser",
+      "title": "内容浏览器",
+      "category": "界面与文件",
+      "aliases": [
+        "OpenContentBrowser",
+        "contentBrowserGeneric",
+        "内容浏览器"
+      ],
+      "summary": "浏览 Maya 自带的示例资产和你的项目文件，拖入场景使用。",
+      "steps": [
+        "点工具架上的内容浏览器图标，选择文件夹后拖动文件到视图。"
+      ],
+      "tips": [
+        "也可在“窗口 > 常规编辑器”中打开。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "flip_edge",
+      "title": "翻转三角形边",
+      "category": "多边形建模",
+      "aliases": [
+        "FlipTriangleEdge",
+        "polyFlipEdge",
+        "翻转三角形边"
+      ],
+      "summary": "把两个三角形之间的公共边换到另一条对角线上，用来整理布线。",
+      "steps": [
+        "选中两个三角形之间的边，点工具架图标。"
+      ],
+      "tips": [
+        "只对两个三角形共享的边有效。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "circularize",
+      "title": "圆形圆角",
+      "category": "多边形建模",
+      "aliases": [
+        "PolyCircularize",
+        "polyCircularize",
+        "圆形圆角"
+      ],
+      "summary": "把选中的点或面排列成正圆，常用于在平面上开圆孔。",
+      "steps": [
+        "选中要变圆的组件，点工具架图标，在通道盒里调整半径和对齐。"
+      ],
+      "tips": [
+        "选区边界的点数越多，圆越圆。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "uv_spherical",
+      "title": "球形映射 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "SphericalProjection",
+        "polySphereProjLarge",
+        "球形映射",
+        "performPolyProjection Spherical"
+      ],
+      "summary": "用球形投影为物体生成 UV，适合球状物体。",
+      "steps": [
+        "选中物体或面，点工具架上的球形映射图标，调整投影操纵器。"
+      ],
+      "tips": [
+        "两极处容易拉伸，通常还需要切缝和展开。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "uv_contour",
+      "title": "轮廓拉伸 UV",
+      "category": "UV与法线",
+      "aliases": [
+        "UVContourStretchProjection",
+        "polyContourProjLarge",
+        "轮廓拉伸"
+      ],
+      "summary": "沿着一条带状网格的走向展开 UV，适合道路、绳子、条带。",
+      "steps": [
+        "选中排列规整的四边面区域，点工具架上的轮廓拉伸图标。"
+      ],
+      "tips": [
+        "网格必须是规整的四边面网格。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "uv_3d_grab",
+      "title": "3D 抓取 UV 工具",
+      "category": "UV与法线",
+      "aliases": [
+        "SetMeshGrabUVTool",
+        "UV_3D_Grab_Brush",
+        "3D 抓取 UV 工具",
+        "3D UV 抓取工具"
+      ],
+      "summary": "直接在三维视图中用笔刷推动 UV，修正贴图拉伸。",
+      "steps": [
+        "选中模型，点工具架图标，在视图里拖动笔刷。"
+      ],
+      "tips": [
+        "适合小范围微调，大范围调整还是用 UV 编辑器。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "uv_3d_cut_sew",
+      "title": "3D 切割和缝合 UV 工具",
+      "category": "UV与法线",
+      "aliases": [
+        "SetCutSewUVTool",
+        "CutSewUVTool",
+        "3D 切割和缝合 UV 工具"
+      ],
+      "summary": "直接在模型上点边来切开或缝合 UV。",
+      "steps": [
+        "点工具架图标后，在模型的边上单击或拖动切开；按住 Ctrl 缝合。"
+      ],
+      "tips": [
+        "切完一般还要执行展开和排布。"
+      ],
+      "shortcut": "",
+      "docs": ""
     }
   ]
 }

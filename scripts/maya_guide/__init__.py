@@ -3,9 +3,9 @@ import time
 from .qt import QtCore, QtGui, QtWidgets, main_window, valid, shiboken
 from .capture import capture_at, _action_at, _control_ancestor
 from .knowledge import KnowledgeBase, render_entry, render_fallback
-from .ui import GuidePanel, GuidePopup
+from .ui import GuidePanel, GuidePopup, font_scale
 
-__version__ = "0.2.3"
+__version__ = "0.2.4"
 _controller = None
 
 
@@ -58,6 +58,7 @@ class GuideController(QtCore.QObject):
         self.automatic = bool(_option("automatic", 1))
         self.delay_ms = _delay(_option("delay", 700))
         self.autostart = bool(_option("autostart", 1))
+        self.font_scale = font_scale(_option("font_scale", 125))
         self.manual_shortcut = "Shift+Q"
         self.sequence = None
         try:
@@ -65,6 +66,7 @@ class GuideController(QtCore.QObject):
         except ValueError:
             self.set_manual_shortcut("Shift+Q", persist=False)
         self.popup = GuidePopup(parent)
+        self.popup.set_font_scale(self.font_scale)
         self.panel = GuidePanel(self, parent)
         self.timer = QtCore.QTimer(self)
         self.timer.setInterval(100)
@@ -145,6 +147,15 @@ class GuideController(QtCore.QObject):
         """Whether the module's userSetup.py starts the guide with Maya."""
         self.autostart = bool(enabled)
         _save_option("autostart", self.autostart)
+        if valid(getattr(self, "panel", None)):
+            self.panel.sync_settings()
+
+    def set_font_scale(self, percent):
+        """说明字号百分比：100 小、125 中、150 大、180 特大。"""
+        self.font_scale = font_scale(percent)
+        _save_option("font_scale", self.font_scale)
+        self.popup.set_font_scale(self.font_scale)
+        self._hide_popup()
         if valid(getattr(self, "panel", None)):
             self.panel.sync_settings()
 
@@ -395,6 +406,11 @@ def set_autostart(enabled):
         _controller.set_autostart(enabled)
     else:
         _save_option("autostart", bool(enabled))
+
+
+def set_font_scale(percent):
+    """Change explanation text size: 100, 125, 150 or 180 (%)."""
+    start(show_panel=False).set_font_scale(percent)
 
 
 def set_manual_shortcut(sequence):

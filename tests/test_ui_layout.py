@@ -21,8 +21,13 @@ class ControllerFixture:
         self.automatic = True
         self.delay_ms = 700
         self.autostart = True
+        self.font_scale = 125
         self.manual_shortcut = "Shift+Q"
         self.calls = []
+
+    def set_font_scale(self, value):
+        self.calls.append(("font_scale", value))
+        self.font_scale = value
 
     def set_autostart(self, value):
         self.calls.append(("autostart", value))
@@ -84,7 +89,8 @@ class PopupLayoutTests(unittest.TestCase):
         with patch.object(self.popup, "_screen_area", return_value=area):
             self.popup.present(render_entry(self.entry, compact=True), area.bottomRight())
             self.assert_inside(area)
-            self.assertLessEqual(self.popup.width(), 456)
+            # Logical width limit for the current text size (420 at 100%) plus padding.
+            self.assertLessEqual(self.popup.width(), int(420 * self.popup.scale / 100) + 36)
 
     def test_popup_grows_again_after_previous_compact_presentation(self):
         content = render_entry(self.entry, compact=True)
@@ -108,6 +114,23 @@ class PopupLayoutTests(unittest.TestCase):
             self.assertGreater(self.popup.height(), alone)
             self.popup.present(short, QtCore.QPoint(100, 80))
             self.assertEqual(self.popup.height(), alone)
+
+    def test_larger_text_size_enlarges_font_and_width(self):
+        from maya_guide.ui import body_pixels
+        content = render_entry(self.entry, compact=True)
+        sizes = []
+        with patch.object(self.popup, "_screen_area", return_value=QtCore.QRect(0, 0, 3840, 2160)):
+            for percent in (100, 150):
+                self.popup.set_font_scale(percent)
+                self.popup.present(content, QtCore.QPoint(100, 80))
+                sizes.append((body_pixels(percent), self.popup.width(), self.popup.height()))
+        self.assertGreater(sizes[1][0], sizes[0][0])
+        self.assertGreater(sizes[1][1], sizes[0][1])
+        self.assertIn("font-size:{}px".format(sizes[1][0]), self.popup.label.styleSheet())
+
+    def test_font_scale_values_are_clamped(self):
+        from maya_guide.ui import font_scale
+        self.assertEqual([font_scale(v) for v in (100, 125, 160, 999, "x", None)], [100, 125, 150, 180, 125, 125])
 
     def test_menu_popup_sits_beside_the_open_menu(self):
         area = QtCore.QRect(0, 0, 1920, 1080)
@@ -176,6 +199,12 @@ class PanelBehaviorTests(unittest.TestCase):
         self.assertEqual(self.panel.shortcut_edit.keySequence().toString(), "Ctrl+Alt+Q")
         self.assertIn("Ctrl+Alt+Q", self.panel.status.text())
         self.assertEqual(self.controller.calls, [])
+
+    def test_font_size_combo_writes_setting_and_resizes_detail(self):
+        self.panel.font_scale.setCurrentIndex(self.panel.font_scale.findData(180))
+        self.assertEqual(self.controller.calls[-1], ("font_scale", 180))
+        self.panel.sync_settings()
+        self.assertIn("font-size", self.panel.detail.styleSheet())
 
     def test_autostart_checkbox_writes_setting(self):
         self.panel.autostart.setChecked(False)

@@ -16,7 +16,7 @@ import warnings
 PROJECT_ID = "regdilikun.maya-learning-guide"
 MARKER = ".maya-learning-guide-install.json"
 HEADER = "# Managed by regdilikun.maya-learning-guide"
-VERSION = "0.2.3"
+VERSION = "0.2.4"
 PACKAGE_ITEMS = (
     "scripts", "docs", "README.md", "LICENSE", "install.ps1", "install.bat",
     "uninstall.ps1", "uninstall.bat", "drag_install.py",

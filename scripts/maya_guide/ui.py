@@ -13,8 +13,31 @@ QListWidget::item { padding:7px; }
 QListWidget::item:selected { background:#285c68; }
 QPushButton { background:#324453; color:#eef3f8; border:1px solid #536576; border-radius:4px; padding:6px 10px; }
 QPushButton:hover { background:#3e6573; }
-QTextBrowser { font-size:14px; }
 """
+
+# 说明字号：百分比 -> 显示名。以 Maya 当前界面字号为 100%。
+FONT_SCALES = ((100, "小"), (125, "中"), (150, "大"), (180, "特大"))
+DEFAULT_FONT_SCALE = 125
+
+
+def font_scale(value):
+    """Nearest supported percentage; unknown values fall back to the default."""
+    try:
+        value = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return DEFAULT_FONT_SCALE
+    return min((abs(value - percent), percent) for percent, _ in FONT_SCALES)[1]
+
+
+def body_pixels(percent):
+    """Body text size in logical pixels.
+
+    Based on the application's own font so Maya's interface scaling and
+    high-DPI screens enlarge it, never below 13 px at 100%.
+    """
+    app = QtWidgets.QApplication.instance()
+    base = QtGui.QFontInfo(app.font()).pixelSize() if app is not None else 13
+    return max(12, round(max(13, base) * font_scale(percent) / 100.0))
 
 
 class GuidePopup(QtWidgets.QFrame):
@@ -31,8 +54,12 @@ class GuidePopup(QtWidgets.QFrame):
         self.label = QtWidgets.QLabel()
         self.label.setWordWrap(True)
         self.label.setTextFormat(QtCore.Qt.RichText)
-        self.label.setStyleSheet("QLabel { border:0; font-size:13px; }")
         layout.addWidget(self.label)
+        self.set_font_scale(DEFAULT_FONT_SCALE)
+
+    def set_font_scale(self, percent):
+        self.scale = font_scale(percent)
+        self.label.setStyleSheet("QLabel {{ border:0; font-size:{}px; }}".format(body_pixels(self.scale)))
 
     @staticmethod
     def _screen_area(point):
@@ -56,11 +83,15 @@ class GuidePopup(QtWidgets.QFrame):
         vertical_padding = min(12, max(0, (available_height - 1) // 4))
         self.layout().setContentsMargins(horizontal_padding, vertical_padding,
                                         horizontal_padding, vertical_padding)
-        width = max(1, min(420, available_width - horizontal_padding * 2))
+        # Wider for larger text so lines do not become a narrow column.
+        width = max(1, min(int(420 * self.scale / 100), available_width - horizontal_padding * 2))
         max_height = max(1, min(640, available_height) - vertical_padding * 2)
         # Release the previous popup's fixed height first: QLabel never
         # reports a height below its minimum, so a short note shown after a
         # long one would keep the old height as blank space.
+        # Apply the font-size style before measuring, or the first popup
+        # is sized with the default font and clips the larger text.
+        self.label.ensurePolished()
         self.label.setMinimumHeight(0)
         self.label.setMaximumHeight(16777215)
         self.label.setFixedWidth(width)
@@ -141,11 +172,19 @@ class GuidePanel(QtWidgets.QDialog):
         self.delay.setValue(controller.delay_ms)
         self.delay.valueChanged.connect(controller.set_delay)
         row.addWidget(self.delay, 0, 2)
-        self.autostart = QtWidgets.QCheckBox("启动 Maya 时自动开启")
+        self.autostart = QtWidgets.QCheckBox("随 Maya 启动")
         self.autostart.setToolTip("下次打开 Maya 时自动开启悬浮说明（不弹出本面板）")
         self.autostart.setChecked(controller.autostart)
         self.autostart.toggled.connect(controller.set_autostart)
-        row.addWidget(self.autostart, 0, 3)
+        # Third row keeps the panel narrow enough for small high-DPI work areas.
+        row.addWidget(self.autostart, 2, 0)
+        row.addWidget(QtWidgets.QLabel("说明字号"), 2, 1)
+        self.font_scale = QtWidgets.QComboBox()
+        for percent, name in FONT_SCALES:
+            self.font_scale.addItem(name, percent)
+        self.font_scale.currentIndexChanged.connect(
+            lambda index: controller.set_font_scale(self.font_scale.itemData(index)))
+        row.addWidget(self.font_scale, 2, 2)
         row.setColumnStretch(4, 1)
         row.addWidget(QtWidgets.QLabel("手动查看键"), 1, 0)
         self.shortcut_edit = QtWidgets.QKeySequenceEdit(QtGui.QKeySequence(controller.manual_shortcut))
@@ -224,6 +263,8 @@ class GuidePanel(QtWidgets.QDialog):
                 (self.auto, self.controller.automatic, self.auto.setChecked),
                 (self.delay, self.controller.delay_ms, self.delay.setValue),
                 (self.autostart, self.controller.autostart, self.autostart.setChecked),
+                (self.font_scale, self.font_scale.findData(font_scale(self.controller.font_scale)),
+                 self.font_scale.setCurrentIndex),
                 (self.shortcut_edit, QtGui.QKeySequence(self.controller.manual_shortcut),
                  self.shortcut_edit.setKeySequence)):
             blocked = widget.blockSignals(True)
@@ -231,6 +272,9 @@ class GuidePanel(QtWidgets.QDialog):
                 setter(value)
             finally:
                 widget.blockSignals(blocked)
+        pixels = body_pixels(self.controller.font_scale)
+        self.detail.setStyleSheet("QTextBrowser {{ font-size:{}px; }}".format(pixels + 1))
+        self.list.setStyleSheet("QListWidget {{ font-size:{}px; }}".format(pixels))
         if hasattr(self, "status"):
             self._update_status()
 

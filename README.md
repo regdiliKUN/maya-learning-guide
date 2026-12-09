@@ -103,6 +103,6 @@ maya_guide.stop()
 
 ## 许可
 
-[MIT](LICENSE)。Maya 是 Autodesk 的商标；本项目与 Autodesk 无隶属关系。
+[AGPL-3.0](LICENSE)。Maya 是 Autodesk 的商标；本项目与 Autodesk 无隶属关系。
 
 版本变更见 [CHANGELOG](docs/CHANGELOG.md)。

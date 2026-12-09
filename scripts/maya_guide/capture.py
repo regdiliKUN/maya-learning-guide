@@ -7,6 +7,9 @@ from .qt import QtCore, QtGui, QtWidgets, shiboken, valid
 # image/image1 are aliases on iconTextButton/shelfButton; query only one of them.
 _MAYA_FLAGS = {
     "menuItem": ("annotation", "label", "command", "image", "sourceType"),
+    # Maya 2023 main-menu items built with -runTimeCommand report this type;
+    # they are queried with cmds.menuItem (verified in Maya 2023.3).
+    "commandMenuItem": ("annotation", "label", "command", "image", "sourceType"),
     "iconTextButton": ("annotation", "label", "command", "image", "sourceType"),
     "iconTextCheckBox": ("annotation", "label", "image"),
     "iconTextRadioButton": ("annotation", "label", "image"),
@@ -25,6 +28,8 @@ _MAYA_FLAGS = {
     "textField": ("annotation",),
     "text": ("annotation", "label"),
 }
+# UI types without a command of their own name.
+_QUERY_COMMANDS = {"commandMenuItem": "menuItem"}
 _FIELDS = {"annotation": "annotations", "label": "labels",
            "image": "identities", "image1": "identities"}
 _CONTROLS = (QtWidgets.QAbstractButton, QtWidgets.QAbstractSpinBox,
@@ -85,7 +90,7 @@ def _maya_metadata(widget, target, action=None):
                 continue
             target["path"] = path
             _append(target, "identities", path.rsplit("|", 1)[-1])
-            query = getattr(cmds, kind)
+            query = getattr(cmds, _QUERY_COMMANDS.get(kind, kind))
         except (RuntimeError, TypeError, ValueError, AttributeError):
             continue
         for flag in flags:
@@ -94,6 +99,11 @@ def _maya_metadata(widget, target, action=None):
                 if isinstance(value, str) and value:
                     if flag == "command":
                         target["command"] = value[:8000]
+                        # A menu item's option box runs "<Tool>Options"; the
+                        # tool name itself identifies what it configures.
+                        name = value.strip()
+                        if kind in _QUERY_COMMANDS and name.endswith("Options") and name.isidentifier():
+                            _append(target, "identities", name[:-len("Options")])
                     elif flag == "sourceType":
                         target["command_language"] = value
                     else:

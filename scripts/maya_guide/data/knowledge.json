@@ -954,7 +954,9 @@
       "category": "多边形建模",
       "aliases": [
         "Offset Edge Loop Tool",
-        "偏移边循环"
+        "偏移边循环",
+        "DuplicateEdges",
+        "偏移循环边"
       ],
       "summary": "在选定边循环两侧生成偏移边线，适合增加支撑边。",
       "steps": [
@@ -1188,7 +1190,9 @@
         "Boolean Union",
         "Booleans Union",
         "polyCBoolOp",
-        "布尔并集"
+        "布尔并集",
+        "PolygonBooleanUnion",
+        "并集"
       ],
       "summary": "将相交实体组合为一个外表面，适合硬表面块体合成。",
       "steps": [
@@ -1213,7 +1217,9 @@
         "PolygonBooleanDifference",
         "polyBooleansDifference",
         "差集(A - B)",
-        "差集"
+        "差集",
+        "PolygonBooleanDifferenceBA",
+        "差集(B - A)"
       ],
       "summary": "用一个物体从另一个物体中切掉体积，适合开槽和打孔。",
       "steps": [
@@ -1324,7 +1330,8 @@
         "Planar Mapping",
         "PlanarProjection",
         "polyPlanarProjection",
-        "平面映射"
+        "平面映射",
+        "UVPlanarProjection"
       ],
       "summary": "从一个方向把表面投射到平面 UV，适合地面、牌子和比较平坦的区域。",
       "steps": [
@@ -1369,7 +1376,8 @@
         "Automatic Mapping",
         "AutomaticProjection",
         "polyAutoProjection",
-        "自动映射"
+        "自动映射",
+        "UVAutomaticProjection"
       ],
       "summary": "从多个方向投射并生成 UV 壳，适合快速起步和简单硬表面。",
       "steps": [
@@ -1391,7 +1399,9 @@
         "Cut UV Edges",
         "polyMapCut",
         "切开 UV",
-        "切割UV"
+        "切割UV",
+        "CutUVsWithoutHotkey",
+        "切割 UV 边"
       ],
       "summary": "沿选中网格边切断 UV 连接，用来安排展开接缝。",
       "steps": [
@@ -1413,7 +1423,9 @@
         "Sew UVs",
         "Sew UV Edges",
         "polyMapSew",
-        "缝合 UV"
+        "缝合 UV",
+        "SewUVsWithoutHotkey",
+        "缝合 UV 边"
       ],
       "summary": "把同一网格边两侧分离的 UV 接回去，用于减少不必要的接缝。",
       "steps": [
@@ -2107,7 +2119,9 @@
       "aliases": [
         "Blend Shape",
         "混合变形",
-        "融合变形"
+        "融合变形",
+        "ShapeEditor",
+        "形变编辑器"
       ],
       "summary": "用目标形状驱动基础网格的顶点偏移，常用于表情和纠正形。",
       "steps": [
@@ -2300,7 +2314,10 @@
       "category": "材质与渲染",
       "aliases": [
         "Create Camera",
-        "创建摄像机"
+        "创建摄像机",
+        "CreateCameraOnly",
+        "CreateCameraAim",
+        "CreateCameraAimUp"
       ],
       "summary": "建立可独立控制和设动画的拍摄视角，用于构图和最终渲染。",
       "steps": [
@@ -2410,7 +2427,9 @@
         "Channel Box",
         "通道栏",
         "通道盒",
-        "channelLayerBoxButton"
+        "channelLayerBoxButton",
+        "OpenChannelsLayers",
+        "通道盒/层编辑器"
       ],
       "summary": "快速编辑位移、旋转、缩放和常用属性，并管理显示层等信息。",
       "steps": [
@@ -2538,7 +2557,9 @@
       "aliases": [
         "Display Layers",
         "Create Display Layer",
-        "显示层"
+        "显示层",
+        "DisplayLayerEditorWindow",
+        "显示层编辑器"
       ],
       "summary": "分组控制对象的可见性和可选状态，方便管理参考、高模与制作对象。",
       "steps": [
@@ -3009,7 +3030,9 @@
       "aliases": [
         "ImageplaneBtn",
         "ImagePlane",
-        "图像平面"
+        "图像平面",
+        "CreateImagePlane",
+        "自由图像平面"
       ],
       "summary": "在摄影机视图后面放一张参考图，常用于照着三视图建模。",
       "steps": [
@@ -3531,7 +3554,9 @@
         "pickCompByType",
         "按层级和组合选择",
         "按对象类型选择",
-        "按组件类型选择"
+        "按组件类型选择",
+        "SelectToggleMode",
+        "对象/组件"
       ],
       "summary": "状态行上的三种选择模式：选整个层级、选物体、选点线面。",
       "steps": [
@@ -3905,6 +3930,1050 @@
       ],
       "tips": [
         "切完一般还要执行展开和排布。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "deselect_all",
+      "title": "取消选择全部",
+      "category": "基础与选择",
+      "aliases": [
+        "SelectNone",
+        "取消选择全部"
+      ],
+      "summary": "清空当前选择。",
+      "steps": [
+        "点“选择 > 取消选择全部”，或在视图空白处单击。"
+      ],
+      "tips": [
+        "组件模式下只清空组件选择。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "invert_selection",
+      "title": "反向选择",
+      "category": "基础与选择",
+      "aliases": [
+        "InvertSelection",
+        "反向选择"
+      ],
+      "summary": "选中当前没选的，取消当前选中的。",
+      "steps": [
+        "先选好不要的部分，再点“选择 > 反向选择”，或按 Ctrl+Shift+I。"
+      ],
+      "tips": [
+        "适合“除了这几个面都选上”的情况。"
+      ],
+      "shortcut": "Ctrl+Shift+I",
+      "docs": ""
+    },
+    {
+      "id": "select_similar",
+      "title": "选择类似",
+      "category": "基础与选择",
+      "aliases": [
+        "SelectSimilar",
+        "类似"
+      ],
+      "summary": "按当前选择的类型或特征，选中场景里相似的对象或组件。",
+      "steps": [
+        "选中一个样本，点“选择 > 类似”。"
+      ],
+      "tips": [
+        "相似程度可在选项里调整。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "grow_shrink_selection",
+      "title": "扩大 / 收缩选择",
+      "category": "基础与选择",
+      "aliases": [
+        "GrowPolygonSelectionRegion",
+        "ShrinkPolygonSelectionRegion",
+        "GrowLoopPolygonSelectionRegion",
+        "ShrinkLoopPolygonSelectionRegion",
+        "增长",
+        "收缩",
+        "沿循环方向扩大",
+        "沿循环方向收缩"
+      ],
+      "summary": "让组件选区向外扩大一圈或向内收缩一圈。",
+      "steps": [
+        "选中点、边或面后按 > 扩大、< 收缩，或用“选择”菜单。",
+        "“沿循环方向”只沿当前循环延伸。"
+      ],
+      "tips": [
+        "适合快速选中一块圆形区域。"
+      ],
+      "shortcut": "> / <",
+      "docs": ""
+    },
+    {
+      "id": "convert_selection",
+      "title": "转化当前选择",
+      "category": "基础与选择",
+      "aliases": [
+        "ConvertSelectionToVertices",
+        "ConvertSelectionToEdges",
+        "ConvertSelectionToFaces",
+        "ConvertSelectionToUVs",
+        "ConvertSelectionToEdgePerimeter",
+        "ConvertSelectionToFacePerimeter",
+        "ConvertSelectionToVertexPerimeter",
+        "ConvertSelectionToContainedEdges",
+        "ConvertSelectionToContainedFaces",
+        "ConvertSelectionToShell",
+        "ConvertSelectionToUVShell",
+        "到顶点",
+        "到边",
+        "到面",
+        "到 UV",
+        "到边周长",
+        "到面周长",
+        "到壳"
+      ],
+      "summary": "把当前选中的点、边、面换成另一种组件，例如把选中的面换成它们的边界边。",
+      "steps": [
+        "选好组件，点“选择 > 转化当前选择”里的目标类型；也可按住 Ctrl 右键用标记菜单。"
+      ],
+      "tips": [
+        "“周长”只取选区外圈，“包含的”只取完全在选区内的。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "shortest_edge_path",
+      "title": "最短边路径工具",
+      "category": "基础与选择",
+      "aliases": [
+        "SelectShortestEdgePathTool",
+        "最短边路径工具"
+      ],
+      "summary": "点两个顶点，自动选中它们之间最短的一串边。",
+      "steps": [
+        "点“选择 > 最短边路径工具”，依次单击两个顶点。"
+      ],
+      "tips": [
+        "常用来选 UV 切缝或要倒角的边线。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "delete_selected",
+      "title": "删除",
+      "category": "变换与组织",
+      "aliases": [
+        "Delete",
+        "删除"
+      ],
+      "summary": "删除选中的物体或组件。",
+      "steps": [
+        "选中后按 Delete 键，或点“编辑 > 删除”。"
+      ],
+      "tips": [
+        "删除边或点后可能留下多余的点，删边用“删除边/顶点”更干净。"
+      ],
+      "shortcut": "Delete",
+      "docs": ""
+    },
+    {
+      "id": "duplicate_with_transform",
+      "title": "复制并变换",
+      "category": "变换与组织",
+      "aliases": [
+        "DuplicateWithTransform",
+        "复制并变换"
+      ],
+      "summary": "复制物体并记住上次的移动/旋转/缩放，再复制一次会按同样的间隔继续排列。",
+      "steps": [
+        "选中物体按 Shift+D 复制并移动，再按 Shift+D 会沿用同样的变换。"
+      ],
+      "tips": [
+        "适合做等距排列的楼梯、栏杆。"
+      ],
+      "shortcut": "Shift+D",
+      "docs": ""
+    },
+    {
+      "id": "repeat_last",
+      "title": "重复上一个命令",
+      "category": "变换与组织",
+      "aliases": [
+        "RepeatLast",
+        "重复"
+      ],
+      "summary": "再执行一次刚才的命令。",
+      "steps": [
+        "按 G 键，或点“编辑 > 重复”。"
+      ],
+      "tips": [
+        "重复的是命令，不是撤消的操作。"
+      ],
+      "shortcut": "G",
+      "docs": ""
+    },
+    {
+      "id": "match_transform",
+      "title": "匹配变换",
+      "category": "变换与组织",
+      "aliases": [
+        "MatchTransform",
+        "MatchTranslation",
+        "MatchRotation",
+        "MatchScaling",
+        "MatchPivots",
+        "匹配所有变换",
+        "匹配平移",
+        "匹配旋转",
+        "匹配缩放",
+        "匹配枢轴"
+      ],
+      "summary": "让一个物体的位置、旋转或缩放和另一个物体完全一致。",
+      "steps": [
+        "先选要移动的物体，再加选目标物体，点“修改 > 匹配变换”里需要的那项。"
+      ],
+      "tips": [
+        "最后选的是目标。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "snap_align_objects",
+      "title": "捕捉对齐对象",
+      "category": "变换与组织",
+      "aliases": [
+        "SnapPointToPoint",
+        "Snap2PointsTo2Points",
+        "Snap3PointsTo3Points",
+        "AlignObjects",
+        "点到点",
+        "2 点到 2 点",
+        "3 点到 3 点",
+        "对齐对象"
+      ],
+      "summary": "用对象上的点把它贴到另一个对象的点上，或按边界对齐多个对象。",
+      "steps": [
+        "“点到点”：先选源物体上的点，再选目标物体上的点，执行命令。",
+        "“对齐对象”：选中多个物体，在选项里选对齐方向。"
+      ],
+      "tips": [
+        "“3 点到 3 点”可同时对齐位置和方向。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "align_tool",
+      "title": "对齐工具",
+      "category": "变换与组织",
+      "aliases": [
+        "SetAlignTool",
+        "对齐工具"
+      ],
+      "summary": "在视图里显示对齐把手，点一下就让多个物体按边界或中心对齐。",
+      "steps": [
+        "选中多个物体，点“修改 > 对齐工具”，单击出现的蓝色图标。"
+      ],
+      "tips": [
+        "最后选中的物体作为对齐基准。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "soft_mod",
+      "title": "软修改工具",
+      "category": "绑定与变形",
+      "aliases": [
+        "SoftModTool",
+        "软修改工具"
+      ],
+      "summary": "像软选择一样拖动一片区域，但结果是可以继续编辑、可以做动画的变形器。",
+      "steps": [
+        "选中模型，点“修改 > 变换工具 > 软修改工具”，在模型上单击放置控制点后拖动。"
+      ],
+      "tips": [
+        "影响范围在工具属性里调整。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "search_replace_names",
+      "title": "搜索和替换名称",
+      "category": "变换与组织",
+      "aliases": [
+        "SearchAndReplaceNames",
+        "搜索和替换名称"
+      ],
+      "summary": "批量修改物体名字中的某段文字。",
+      "steps": [
+        "选中物体，打开“修改 > 搜索和替换名称”，填写要找的和替换成的文字。"
+      ],
+      "tips": [
+        "改名前确认没有脚本依赖原名字。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "add_attribute",
+      "title": "添加属性",
+      "category": "绑定与变形",
+      "aliases": [
+        "AddAttribute",
+        "添加属性"
+      ],
+      "summary": "给物体增加自定义属性，常用于绑定控制器上的开关和滑块。",
+      "steps": [
+        "选中物体，点“修改 > 添加属性”，填写名称、类型和范围。"
+      ],
+      "tips": [
+        "新属性出现在通道盒里，可以设关键帧。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "smooth_preview_to_poly",
+      "title": "平滑网格预览到多边形",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolyFromPreview",
+        "平滑网格预览到多边形"
+      ],
+      "summary": "把按 3 键看到的平滑预览效果变成真实的多边形。",
+      "steps": [
+        "选中处于平滑预览的模型，点“修改 > 转化 > 平滑网格预览到多边形”。"
+      ],
+      "tips": [
+        "面数会成倍增加，先存一份低模。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "nurbs_to_poly",
+      "title": "NURBS 到多边形",
+      "category": "多边形建模",
+      "aliases": [
+        "NURBSToPolygons",
+        "NURBS 到多边形"
+      ],
+      "summary": "把 NURBS 曲面转换成多边形网格。",
+      "steps": [
+        "选中曲面，点“修改 > 转化 > NURBS 到多边形”，在选项里设置细分方式。"
+      ],
+      "tips": [
+        "转换后原曲面仍保留，可删除。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "poly_edge_to_curve",
+      "title": "多边形边到曲线",
+      "category": "多边形建模",
+      "aliases": [
+        "CreateCurveFromPoly",
+        "多边形边到曲线"
+      ],
+      "summary": "把选中的一圈边转成曲线，常用于做扫描网格的路径或绑定控制器。",
+      "steps": [
+        "选中连续的边，点“修改 > 转化 > 多边形边到曲线”。"
+      ],
+      "tips": [
+        "选中的边要连续，不能分叉。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "add_divisions",
+      "title": "添加分段",
+      "category": "多边形建模",
+      "aliases": [
+        "SubdividePolygon",
+        "添加分段"
+      ],
+      "summary": "把选中的面或边细分成更多的面或边。",
+      "steps": [
+        "选中面或边，点“编辑网格 > 添加分段”，在通道盒调整细分次数和方式。"
+      ],
+      "tips": [
+        "线性方式不改变形状，指数方式会平分。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "connect_components",
+      "title": "连接",
+      "category": "多边形建模",
+      "aliases": [
+        "ConnectComponents",
+        "EnterConnectTool",
+        "MTKConnectTool",
+        "连接"
+      ],
+      "summary": "在选中的点或边之间连出新的边。",
+      "steps": [
+        "选中两个点或几条边，点“编辑网格 > 连接”。",
+        "“网格工具 > 连接”可以交互地沿边环加线并滑动位置。"
+      ],
+      "tips": [
+        "连接两个点时它们要在同一个面上。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "chamfer_vertex",
+      "title": "切角顶点",
+      "category": "多边形建模",
+      "aliases": [
+        "ChamferVertex",
+        "切角顶点"
+      ],
+      "summary": "把一个顶点切掉，换成一个小面，形成切角。",
+      "steps": [
+        "选中顶点，点“编辑网格 > 切角顶点”，在通道盒调整宽度。"
+      ],
+      "tips": [
+        "会产生非四边面，注意布线。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "edit_edge_flow",
+      "title": "编辑边流",
+      "category": "多边形建模",
+      "aliases": [
+        "PolyEditEdgeFlow",
+        "编辑边流"
+      ],
+      "summary": "让选中的边顺着周围的曲面弧度重新摆放，使形体更圆顺。",
+      "steps": [
+        "选中边循环，点“编辑网格 > 编辑边流”。"
+      ],
+      "tips": [
+        "适合加线后边线显得太平的情况。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "spin_edge",
+      "title": "自旋边",
+      "category": "多边形建模",
+      "aliases": [
+        "PolySpinEdgeForward",
+        "PolySpinEdgeBackward",
+        "正向自旋边",
+        "反向自旋边"
+      ],
+      "summary": "让选中的边在相邻两个面之间旋转一格，改变布线方向。",
+      "steps": [
+        "选中边，点“编辑网格 > 正向/反向自旋边”。"
+      ],
+      "tips": [
+        "常用于修正三角形或星点附近的布线。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "symmetrize",
+      "title": "对称（镜像形状）",
+      "category": "多边形建模",
+      "aliases": [
+        "Symmetrize",
+        "对称"
+      ],
+      "summary": "把模型一半的形状复制到另一半，修复不对称的模型。",
+      "steps": [
+        "选中要被覆盖的一半的组件，点“编辑网格 > 对称”，再单击中线上的一条边确定对称轴。"
+      ],
+      "tips": [
+        "拓扑本身需要对称。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "flip_mesh",
+      "title": "翻转",
+      "category": "多边形建模",
+      "aliases": [
+        "FlipMesh",
+        "翻转"
+      ],
+      "summary": "把选中组件的位置沿对称轴镜像过去，用于对调左右两侧的形状。",
+      "steps": [
+        "选中组件，点“编辑网格 > 翻转”，单击中线上的边确定对称轴。"
+      ],
+      "tips": [
+        "拓扑需要对称。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "average_vertices",
+      "title": "平均化顶点",
+      "category": "多边形建模",
+      "aliases": [
+        "AverageVertex",
+        "平均化顶点"
+      ],
+      "summary": "让选中的顶点向周围靠拢，抚平凹凸。",
+      "steps": [
+        "选中顶点，点“编辑网格 > 平均化顶点”，可多次执行。"
+      ],
+      "tips": [
+        "执行太多次会让形体缩小、变软。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "wedge",
+      "title": "楔形",
+      "category": "多边形建模",
+      "aliases": [
+        "WedgePolygon",
+        "楔形"
+      ],
+      "summary": "让选中的面绕一条边旋转挤出，生成弧形的弯管或扇形。",
+      "steps": [
+        "选中面，再加选一条作为转轴的边，点“编辑网格 > 楔形”。"
+      ],
+      "tips": [
+        "在通道盒里调整角度和分段。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "make_hole",
+      "title": "生成洞工具",
+      "category": "多边形建模",
+      "aliases": [
+        "MakeHoleTool",
+        "生成洞"
+      ],
+      "summary": "用一个面的形状在另一个面上开洞。",
+      "steps": [
+        "点“网格工具 > 生成洞”，先单击要开洞的面，再单击作为洞形状的面，按 Enter。"
+      ],
+      "tips": [
+        "两个面要属于同一个网格。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "create_polygon",
+      "title": "创建多边形工具",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonTool",
+        "创建多边形"
+      ],
+      "summary": "逐点单击画出一个新的多边形面。",
+      "steps": [
+        "点“网格工具 > 创建多边形”，在视图中依次单击，按 Enter 完成。"
+      ],
+      "tips": [
+        "配合捕捉可以精确画出轮廓。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "crease_tool",
+      "title": "折痕工具",
+      "category": "多边形建模",
+      "aliases": [
+        "PolyCreaseTool",
+        "折痕工具"
+      ],
+      "summary": "给边加折痕，让平滑后的模型在这些边上保持锐利。",
+      "steps": [
+        "选中边，点“网格工具 > 折痕工具”，按住鼠标中键左右拖动调整折痕值。"
+      ],
+      "tips": [
+        "按 3 键平滑预览才能看到效果。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "mesh_sculpt_tools",
+      "title": "网格雕刻笔刷",
+      "category": "多边形建模",
+      "aliases": [
+        "SetMeshRelaxTool",
+        "SetMeshGrabTool",
+        "SetMeshPinchTool",
+        "SetMeshFlattenTool",
+        "SetMeshFoamyTool",
+        "SetMeshSprayTool",
+        "SetMeshRepeatTool",
+        "SetMeshImprintTool",
+        "SetMeshWaxTool",
+        "SetMeshScrapeTool",
+        "SetMeshFillTool",
+        "SetMeshKnifeTool",
+        "SetMeshSmearTool",
+        "SetMeshBulgeTool",
+        "SetMeshAmplifyTool",
+        "SetMeshFreezeTool",
+        "SetMeshSmoothTool",
+        "SetMeshSculptTool",
+        "SetMeshMaskTool",
+        "SetMeshEraseTool",
+        "SetMeshCloneTargetTool",
+        "SetMeshSmoothTargetTool",
+        "松弛工具",
+        "抓取工具",
+        "收缩工具",
+        "展平工具",
+        "泡沫工具",
+        "喷射工具",
+        "重复工具",
+        "压印工具",
+        "上蜡工具",
+        "刮擦工具",
+        "填充工具",
+        "刀工具",
+        "涂抹工具",
+        "凸起工具",
+        "放大工具",
+        "冻结工具"
+      ],
+      "summary": "Maya 自带的雕刻笔刷，用来在模型上推拉、抹平、抓取形状。",
+      "steps": [
+        "从“网格工具 > 雕刻工具”或雕刻工具架选择笔刷，在模型上拖动。",
+        "按住 B 拖动改笔刷大小，按住 M 拖动改强度。"
+      ],
+      "tips": [
+        "冻结工具可以保护不想被影响的区域。",
+        "雕刻前模型要有足够的面数。"
+      ],
+      "shortcut": "B / M",
+      "docs": ""
+    },
+    {
+      "id": "transfer_attributes",
+      "title": "传递属性",
+      "category": "多边形建模",
+      "aliases": [
+        "TransferAttributes",
+        "传递属性"
+      ],
+      "summary": "把一个模型的 UV、顶点颜色或法线传到另一个形状相近的模型上。",
+      "steps": [
+        "先选源模型，再选目标模型，点“网格 > 传递属性”，在选项里选要传的内容。"
+      ],
+      "tips": [
+        "传完记得删除历史，否则两者一直关联。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "smooth_proxy",
+      "title": "平滑代理",
+      "category": "多边形建模",
+      "aliases": [
+        "SmoothProxy",
+        "细分曲面代理"
+      ],
+      "summary": "保留一个低模作为控制笼，同时显示平滑后的高模，改低模时高模跟着变。",
+      "steps": [
+        "选中模型，点“网格 > 平滑代理 > 细分曲面代理”。"
+      ],
+      "tips": [
+        "和按 3 键的平滑预览类似，但生成了独立的高模。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "conform",
+      "title": "一致（贴合激活表面）",
+      "category": "多边形建模",
+      "aliases": [
+        "ConformPolygon",
+        "一致"
+      ],
+      "summary": "把选中的点投射贴合到被激活的表面上，用于重拓扑。",
+      "steps": [
+        "先用“激活”设好高模，再选中低模的点，点“网格 > 一致”。"
+      ],
+      "tips": [
+        "需要先激活一个表面。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "more_poly_primitives",
+      "title": "其他多边形基本体",
+      "category": "多边形建模",
+      "aliases": [
+        "CreatePolygonPyramid",
+        "CreatePolygonPrism",
+        "CreatePolygonPipe",
+        "CreatePolygonHelix",
+        "CreatePolygonGear",
+        "CreatePolygonSoccerBall",
+        "CreatePolygonSphericalHarmonics",
+        "CreatePolygonUltraShape",
+        "棱锥",
+        "棱柱",
+        "管道",
+        "螺旋线",
+        "齿轮",
+        "足球"
+      ],
+      "summary": "创建棱锥、棱柱、管道、螺旋线、齿轮等基本形状。",
+      "steps": [
+        "点“创建 > 多边形基本体”里的形状，在通道盒调整参数。"
+      ],
+      "tips": [
+        "在删除历史之前都可以改参数。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "nurbs_circle",
+      "title": "NURBS 圆形",
+      "category": "绑定与变形",
+      "aliases": [
+        "CreateNURBSCircle",
+        "CreateNURBSSquare",
+        "圆形",
+        "方形"
+      ],
+      "summary": "创建 NURBS 圆形或方形曲线，最常用来做绑定控制器。",
+      "steps": [
+        "点“创建 > NURBS 基本体 > 圆形”，再旋转、缩放到合适大小后冻结变换。"
+      ],
+      "tips": [
+        "做控制器时记得冻结变换并清理历史。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "nurbs_primitives",
+      "title": "NURBS 基本体",
+      "category": "多边形建模",
+      "aliases": [
+        "CreateNURBSSphere",
+        "CreateNURBSCube",
+        "CreateNURBSCylinder",
+        "CreateNURBSCone",
+        "CreateNURBSPlane",
+        "CreateNURBSTorus"
+      ],
+      "summary": "创建由曲面构成的基本形状，表面平滑，适合工业造型。",
+      "steps": [
+        "点“创建 > NURBS 基本体”里的形状。"
+      ],
+      "tips": [
+        "游戏和动画角色一般用多边形；需要时可转换。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "curve_tools",
+      "title": "曲线工具",
+      "category": "多边形建模",
+      "aliases": [
+        "CVCurveTool",
+        "EPCurveTool",
+        "CreateBezierCurveTool",
+        "PencilCurveTool",
+        "ThreePointArcTool",
+        "TwoPointArcTool",
+        "CV 曲线工具",
+        "EP 曲线工具",
+        "Bezier 曲线工具",
+        "铅笔曲线工具"
+      ],
+      "summary": "画曲线，用作路径、扫描网格的轮廓或控制器。",
+      "steps": [
+        "点“创建 > 曲线工具”里的工具，在视图中逐点单击，按 Enter 完成。",
+        "CV 曲线更平滑，EP 曲线会经过点击的位置。"
+      ],
+      "tips": [
+        "画平面曲线时在正交视图里画更准。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "locator",
+      "title": "定位器",
+      "category": "绑定与变形",
+      "aliases": [
+        "CreateLocator",
+        "定位器"
+      ],
+      "summary": "创建一个只用于标记位置的小十字，不会被渲染，常用作约束目标或参考点。",
+      "steps": [
+        "点“创建 > 定位器”，再移动到需要的位置。"
+      ],
+      "tips": [
+        "可以把物体约束或父子到定位器上。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "empty_group",
+      "title": "空组",
+      "category": "变换与组织",
+      "aliases": [
+        "CreateEmptyGroup",
+        "空组"
+      ],
+      "summary": "创建一个不含任何物体的组节点，常用作层级的整理节点或偏移节点。",
+      "steps": [
+        "点“创建 > 空组”，或不选任何物体时按 Ctrl+G。"
+      ],
+      "tips": [
+        "绑定控制器常放在空组下面，方便归零。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "spot_light",
+      "title": "聚光灯",
+      "category": "材质与渲染",
+      "aliases": [
+        "CreateSpotLight",
+        "聚光灯"
+      ],
+      "summary": "创建一个锥形照射的灯，可以控制光束角度和边缘柔和度。",
+      "steps": [
+        "点“创建 > 灯光 > 聚光灯”，用“通过灯光观察”对准目标。"
+      ],
+      "tips": [
+        "锥角和半影角在灯光属性里调。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "ambient_light",
+      "title": "环境光",
+      "category": "材质与渲染",
+      "aliases": [
+        "CreateAmbientLight",
+        "环境光"
+      ],
+      "summary": "从各个方向均匀照亮场景的灯光。",
+      "steps": [
+        "点“创建 > 灯光 > 环境光”。"
+      ],
+      "tips": [
+        "Arnold 渲染不支持，这时用天光或区域光。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "distance_tool",
+      "title": "距离工具",
+      "category": "变换与组织",
+      "aliases": [
+        "DistanceTool",
+        "距离工具"
+      ],
+      "summary": "测量两点之间的距离，并在视图中显示数值。",
+      "steps": [
+        "点“创建 > 测量工具 > 距离工具”，依次单击两个点。"
+      ],
+      "tips": [
+        "生成的两个定位器可以移动，读数会更新。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "preferences",
+      "title": "首选项",
+      "category": "界面与文件",
+      "aliases": [
+        "PreferencesWindow",
+        "首选项"
+      ],
+      "summary": "Maya 的全局设置，例如单位、撤消步数、界面、自动保存。",
+      "steps": [
+        "点“窗口 > 设置/首选项 > 首选项”。"
+      ],
+      "tips": [
+        "改完点“保存”才会生效。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "hotkey_editor",
+      "title": "热键编辑器",
+      "category": "界面与文件",
+      "aliases": [
+        "HotkeyPreferencesWindow",
+        "热键编辑器"
+      ],
+      "summary": "查看和修改所有快捷键。",
+      "steps": [
+        "点“窗口 > 设置/首选项 > 热键编辑器”，搜索命令后按下新的组合键。"
+      ],
+      "tips": [
+        "默认热键集不能直接改，先复制一套自己的。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "plugin_manager",
+      "title": "插件管理器",
+      "category": "界面与文件",
+      "aliases": [
+        "PluginManager",
+        "插件管理器"
+      ],
+      "summary": "加载或卸载 Maya 插件，例如 FBX、Arnold。",
+      "steps": [
+        "点“窗口 > 设置/首选项 > 插件管理器”，勾选“已加载”和“自动加载”。"
+      ],
+      "tips": [
+        "本学习指南不是插件管理器里的插件，而是模块。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "component_editor",
+      "title": "组件编辑器",
+      "category": "绑定与变形",
+      "aliases": [
+        "ComponentEditor",
+        "组件编辑器"
+      ],
+      "summary": "用表格查看和精确修改选中点的数值，例如蒙皮权重。",
+      "steps": [
+        "选中顶点，点“窗口 > 常规编辑器 > 组件编辑器”。"
+      ],
+      "tips": [
+        "修改权重时注意总和要保持为 1。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "connection_editor",
+      "title": "连接编辑器",
+      "category": "绑定与变形",
+      "aliases": [
+        "ConnectionEditor",
+        "连接编辑器"
+      ],
+      "summary": "把一个物体的属性直接连到另一个物体的属性上。",
+      "steps": [
+        "点“窗口 > 常规编辑器 > 连接编辑器”，左右分别载入两个物体，点选属性连接。"
+      ],
+      "tips": [
+        "连接后目标属性在通道盒中变成黄色。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "checker_shader",
+      "title": "指定棋盘格着色器",
+      "category": "UV与法线",
+      "aliases": [
+        "TogglePolyUVsCreateShader",
+        "指定棋盘格着色器"
+      ],
+      "summary": "给模型贴上棋盘格，检查 UV 是否拉伸、大小是否一致。",
+      "steps": [
+        "选中模型，点“UV > 指定棋盘格着色器”。"
+      ],
+      "tips": [
+        "格子变形说明拉伸，大小不一说明密度不均。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "auto_seams",
+      "title": "自动接缝",
+      "category": "UV与法线",
+      "aliases": [
+        "AutoSeamUVs",
+        "自动接缝"
+      ],
+      "summary": "自动在模型上找合适的边切开 UV。",
+      "steps": [
+        "选中模型，点“UV > 自动接缝”，再展开和排布。"
+      ],
+      "tips": [
+        "复杂模型建议手动检查接缝位置。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "lock_normals",
+      "title": "锁定法线",
+      "category": "UV与法线",
+      "aliases": [
+        "LockNormals",
+        "锁定法线"
+      ],
+      "summary": "固定当前的顶点法线，使之后的编辑不再自动重新计算。",
+      "steps": [
+        "选中模型，点“网格显示 > 锁定法线”。"
+      ],
+      "tips": [
+        "要恢复自动计算时用“解锁法线”。"
+      ],
+      "shortcut": "",
+      "docs": ""
+    },
+    {
+      "id": "face_normals",
+      "title": "设定为面法线",
+      "category": "UV与法线",
+      "aliases": [
+        "SetToFaceNormals",
+        "设定为面"
+      ],
+      "summary": "让顶点法线等于所在面的法线，模型显示为硬边的块面效果。",
+      "steps": [
+        "选中模型，点“网格显示 > 设定为面”。"
+      ],
+      "tips": [
+        "会锁定法线。"
       ],
       "shortcut": "",
       "docs": ""

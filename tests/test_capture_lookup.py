@@ -126,6 +126,32 @@ class CaptureAccuracyTests(unittest.TestCase):
         self.assertIn("custom", target["identities"])
         self.assertIsNone(knowledge.KnowledgeBase().resolve(target))
 
+    def native_menu_item(self, values):
+        # Maya 2023 main menus: objectTypeUI says commandMenuItem, and the
+        # values are read with cmds.menuItem (verified in Maya 2023.3).
+        menu = self.keep(QtWidgets.QMenu())
+        action = menu.addAction(values.get("label", ""))
+        maya, calls = self.native_stub("menuItem", values)
+        maya.cmds.objectTypeUI = lambda path: "commandMenuItem"
+        target = {"labels": [], "identities": [], "annotations": [], "command": "",
+                  "command_language": "", "path": ""}
+        with patch.dict(sys.modules, {"maya": maya}), patch.object(capture, "shiboken", types.SimpleNamespace(getCppPointer=lambda obj: (id(obj),))):
+            capture._maya_metadata(menu, target, action)
+        return target, calls
+
+    def test_command_menu_item_is_queried_through_menu_item(self):
+        target, calls = self.native_menu_item({"annotation": "将选定多边形对象组合成单个对象", "label": "结合",
+                                               "command": "CombinePolygons", "image": "", "sourceType": "mel"})
+        self.assertNotIn("runTimeCommand", [flag for _, flag in calls])
+        self.assertEqual(target["command"], "CombinePolygons")
+        self.assertEqual(knowledge.KnowledgeBase().resolve(target)["id"], "combine")
+
+    def test_option_box_resolves_to_the_tool_it_configures(self):
+        target, _ = self.native_menu_item({"annotation": "倒角选项", "label": "menuItem841",
+                                           "command": "BevelPolygonOptions", "image": "", "sourceType": "mel"})
+        self.assertIn("BevelPolygon", target["identities"])
+        self.assertEqual(knowledge.KnowledgeBase().resolve(target)["id"], "bevel")
+
     def test_action_without_maya_name_falls_back_to_maya_button(self):
         button = self.keep(QtWidgets.QToolButton())
         menu = self.keep(QtWidgets.QMenu())

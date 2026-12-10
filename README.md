@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # Maya 学习指南 · Maya Learning Guide 0.2.4
 
 鼠标停在 Maya 的按钮或菜单项上，查看看得懂的中文功能说明：它做什么、怎么用、要注意什么。延续 [ZBrush 学习指南](https://github.com/regdiliKUN/zbrush-learning-guide) 的使用思路，使用 Maya 自带的 Python 和 Qt，不需要额外安装 Python、AI 模型或联网服务。
